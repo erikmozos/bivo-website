@@ -1,8 +1,6 @@
-import SportLandingAccessGate from "@/components/sport-landing/SportLandingAccessGate";
 import SportVslLanding, { type SportVslConfig } from "@/components/sport-landing/SportVslLanding";
-import { localizeSportConfig, sportLandingText } from "@/content/sportLandingText";
+import { localizeSportConfig } from "@/content/sportLandingText";
 import { useLocale } from "@/hooks/useLocale";
-import { useSportLandingGate } from "@/hooks/useSportLandingGate";
 import { TENIS_APP_SCREEN_CAROUSEL } from "@/lib/tenisAppScreenCarousel";
 import { tenisAsset } from "@/lib/tenisLandingAssets";
 import "./TenisLanding.css";
@@ -142,23 +140,6 @@ const TENIS_CONFIG: SportVslConfig = {
 
 const TenisLandingPage = () => {
   const { lang } = useLocale();
-  const text = sportLandingText("tenis", lang);
-  const { unlocked, login, submitting, error } = useSportLandingGate("tenis");
-
-  if (!unlocked) {
-    return (
-      <SportLandingAccessGate
-        landingClass="tenis-landing"
-        heroSrc={tenisAsset("img/tenis.jpg")}
-        logoSrc={tenisAsset("assets/logo-green.png")}
-        title={text.gateTitle}
-        documentTitle={text.gateDocumentTitle}
-        onSubmit={login}
-        submitting={submitting}
-        error={error}
-      />
-    );
-  }
 
   return <SportVslLanding config={localizeSportConfig(TENIS_CONFIG, "tenis", lang)} />;
 };
