@@ -32,29 +32,34 @@
   },
   {
     "id": 3,
-    "question": "Mi objetivo es:",
+    "question": "Mi deporte es:",
     "type": "select",
     "forceAnswer": true,
     "options": [
       {
         "value": "padel",
-        "label": "Mejorar mi preparación física específica en pádel",
+        "label": "Pádel",
         "imagePath": "/onboarding/onboardingDeportes/Padel-removebg-preview.png"
       },
       {
         "value": "tenis",
-        "label": "Mejorar mi preparación física específica en tenis",
+        "label": "Tenis",
         "imagePath": "/onboarding/onboardingDeportes/tenis.png"
       },
       {
         "value": "pickleball",
-        "label": "Mejorar mi preparación física específica en pickleball",
+        "label": "Pickleball",
         "imagePath": "/onboarding/onboardingDeportes/Pickleball-removebg-preview.png"
       },
       {
         "value": "badminton",
-        "label": "Mejorar mi preparación física específica en bádminton",
+        "label": "Bádminton",
         "imagePath": "/onboarding/onboardingDeportes/badminton_seleccion_deporte_removebg_preview.png"
+      },
+      {
+        "value": "multidirectional",
+        "label": "Deporte multidireccional",
+        "imagePath": "/onboarding/onboardingDeportes/multidirectional.png"
       }
     ]
   },

@@ -46,6 +46,7 @@ const SPORT_ICONS: Record<string, string> = {
   tenis: `${ICON_DIR}/tenis.png`,
   pickleball: `${ICON_DIR}/pickleball.png`,
   badminton: `${ICON_DIR}/badminton.png`,
+  multidirectional: `${ICON_DIR}/multidirectional.png`,
 };
 
 const BODY_ICONS: Record<string, string> = {
@@ -118,6 +119,7 @@ const SUMMARY_HERO_BY_SPORT: Record<string, string> = {
   tenis: "/onboarding/tenis-players-summary.png",
   badminton: "/onboarding/badminton-players-summary.png?v=2",
   pickleball: "/onboarding/pickleball-players-summary.png",
+  multidirectional: "/onboarding/multidirectional-players-summary.png",
 };
 
 const OnboardingSummaryScreen = ({

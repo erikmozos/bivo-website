@@ -1024,7 +1024,8 @@
           "padel": "Padel",
           "tenis": "Tennis",
           "pickleball": "Pickleball",
-          "badminton": "Badminton"
+          "badminton": "Badminton",
+          "multidirectional": "Multidirectional sport"
         },
         "levels": {
           "principiante": "Beginner",

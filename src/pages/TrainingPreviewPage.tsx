@@ -21,6 +21,7 @@ const SPORT_LABELS: Record<string, string> = {
   tenis: "Tenis",
   pickleball: "Pickleball",
   badminton: "Bádminton",
+  multidirectional: "Deporte multidireccional",
 };
 
 function levelLabel(level: string | undefined, t: (k: string) => string): string {

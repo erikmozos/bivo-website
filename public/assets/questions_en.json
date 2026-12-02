@@ -32,29 +32,34 @@
   },
   {
     "id": 3,
-    "question": "My goal is:",
+    "question": "My sport is:",
     "type": "select",
     "forceAnswer": true,
     "options": [
       {
         "value": "padel",
-        "label": "Improve my padel-specific physical preparation",
+        "label": "Padel",
         "imagePath": "/onboarding/onboardingDeportes/Padel-removebg-preview.png"
       },
       {
         "value": "tenis",
-        "label": "Improve my tennis-specific physical preparation",
+        "label": "Tennis",
         "imagePath": "/onboarding/onboardingDeportes/tenis.png"
       },
       {
         "value": "pickleball",
-        "label": "Improve my pickleball-specific physical preparation",
+        "label": "Pickleball",
         "imagePath": "/onboarding/onboardingDeportes/Pickleball-removebg-preview.png"
       },
       {
         "value": "badminton",
-        "label": "Improve my badminton-specific physical preparation",
+        "label": "Badminton",
         "imagePath": "/onboarding/onboardingDeportes/badminton_seleccion_deporte_removebg_preview.png"
+      },
+      {
+        "value": "multidirectional",
+        "label": "Multidirectional sport",
+        "imagePath": "/onboarding/onboardingDeportes/multidirectional.png"
       }
     ]
   },
