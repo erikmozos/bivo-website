@@ -363,7 +363,7 @@ const PaywallPage = () => {
         onClick={interactive ? () => setSelectedKey(plan.key) : undefined}
         disabled={!interactive}
         className={`relative text-center rounded-2xl p-6 border transition-all ${
-          selected || plan.featured
+          selected
             ? "border-bivo-green border-2 bg-[#111] shadow-[0_0_40px_rgba(57,255,20,0.15)]"
             : "border-white/10 bg-[#111] hover:border-bivo-green/40"
         } ${selected ? "ring-2 ring-bivo-green/40" : ""} ${
