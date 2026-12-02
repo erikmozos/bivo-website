@@ -9,7 +9,7 @@ interface Step2SportsProps {
 }
 
 const Step2Sports: React.FC<Step2SportsProps> = ({ formData, handleChange, nextStep, prevStep }) => {
-  const deportes = ["Pádel", "Tenis", "Pickleball", "Bádminton"];
+  const deportes = ["Pádel", "Tenis", "Bádminton", "Pickleball"];
   const frecuencias = ["Diariamente", "2-3 veces por semana", "1 vez por semana", "Ocasionalmente"];
   
   const handleOtrosDeportes = (deporte: string) => {

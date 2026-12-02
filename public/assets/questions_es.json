@@ -47,14 +47,14 @@
         "imagePath": "/onboarding/onboardingDeportes/tenis.png"
       },
       {
-        "value": "pickleball",
-        "label": "Pickleball",
-        "imagePath": "/onboarding/onboardingDeportes/Pickleball-removebg-preview.png"
-      },
-      {
         "value": "badminton",
         "label": "Bádminton",
         "imagePath": "/onboarding/onboardingDeportes/badminton_seleccion_deporte_removebg_preview.png"
+      },
+      {
+        "value": "pickleball",
+        "label": "Pickleball",
+        "imagePath": "/onboarding/onboardingDeportes/Pickleball-removebg-preview.png"
       },
       {
         "value": "multidirectional",
