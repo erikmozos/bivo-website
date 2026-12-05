@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import type { Package } from "@revenuecat/purchases-js";
 import FlowGuard from "@/components/app/FlowGuard";
 import FlowLayout from "@/components/app/FlowLayout";
@@ -99,6 +99,7 @@ const PaywallPage = () => {
   const navigate = useNavigate();
   const { user } = useAuth();
   const { member, session } = useAppFlow();
+  const [searchParams, setSearchParams] = useSearchParams();
 
   useRevenueCatUser();
 
@@ -154,6 +155,41 @@ const PaywallPage = () => {
   }, [member, appliedPromoCode]);
 
   const goToDownload = () => navigate(localePath("/descargar"), { replace: true });
+
+  const checkoutSuccess = searchParams.get("checkout") === "success";
+
+  // Vuelta de Stripe Checkout con cupón: importar sub en RC y activar entitlement.
+  useEffect(() => {
+    if (!user || !checkoutSuccess) return;
+
+    let cancelled = false;
+    (async () => {
+      setPurchasing(true);
+      setError(null);
+      setStatusMessage(t("appFlow.paywall.activating"));
+      try {
+        await waitForEntitlementActive(user.uid, 45000);
+        if (cancelled) return;
+        setSearchParams({}, { replace: true });
+        goToDownload();
+      } catch (err) {
+        if (cancelled) return;
+        setError(
+          err instanceof Error
+            ? err.message
+            : t("appFlow.paywall.purchaseError")
+        );
+        setStatusMessage(null);
+      } finally {
+        if (!cancelled) setPurchasing(false);
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [user?.uid, checkoutSuccess]);
 
   useEffect(() => {
     if (lockedPlanKey) {
@@ -254,6 +290,7 @@ const PaywallPage = () => {
           );
         }
 
+        // Checkout Stripe directo (cupón). Al volver a ?checkout=success se importa en RC.
         const checkoutUrl = await startStripeCheckoutWithPromo({
           priceId: stripeIds.priceId,
           productId: stripeIds.productId,
@@ -262,18 +299,22 @@ const PaywallPage = () => {
           promoCode: appliedPromoCode,
           email: user.email ?? "",
           appUserId: user.uid,
-          successUrl: `${window.location.origin}${localePath("/descargar")}?checkout=success`,
+          successUrl: `${window.location.origin}${localePath("/paywall")}?checkout=success`,
           cancelUrl: window.location.href,
         });
         window.location.assign(checkoutUrl);
         return;
       }
 
-      await purchasePackage(selectedPlan.pkg, {
+      const purchase = await purchasePackage(selectedPlan.pkg, {
         locale: lang === "en" ? "en" : "es",
         customerEmail: user.email ?? undefined,
-        discountCode: appliedPromoCode ?? undefined,
+        discountCode: undefined,
       });
+      if (!purchase.hasPremium) {
+        // Stripe pudo haber cobrado aunque RC aún no exponga premium; el wait hace heal.
+        setStatusMessage(t("appFlow.paywall.activating"));
+      }
       await handleAfterPurchaseOrPromo();
     } catch (err) {
       logRevenueCatError("purchase", err);

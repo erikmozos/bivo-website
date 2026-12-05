@@ -5,6 +5,7 @@ import {
   COLLECTION_MEMBERS,
   FN_GET_SUBSCRIPTION_STATUS,
   FN_REDEEM_PROMO_CODE,
+  FN_SYNC_MY_WEB_SUBSCRIPTION,
 } from "./config";
 import type { MemberDoc, SubscriptionStatusResponse } from "@/types/member";
 
@@ -32,6 +33,16 @@ export function promoCallableErrorCode(err: unknown): string {
   return "";
 }
 
+/** Si Stripe cobró pero RC no activó, importa la sub en RevenueCat. */
+export async function syncMyWebSubscription() {
+  const callable = httpsCallable<
+    Record<string, never>,
+    { success: boolean; synced?: boolean; alreadyActive?: boolean; message?: string }
+  >(functions, FN_SYNC_MY_WEB_SUBSCRIPTION);
+  const result = await callable({});
+  return result.data;
+}
+
 export async function getSubscriptionStatus(): Promise<SubscriptionStatusResponse> {
   const callable = httpsCallable<Record<string, never>, SubscriptionStatusResponse>(
     functions,
@@ -48,6 +59,7 @@ function isPremiumMember(data: MemberDoc | undefined): boolean {
 /**
  * Espera a que el webhook de RevenueCat actualice `members/{uid}.entitlementActive`.
  * Hace polling de `getSubscriptionStatus` como fallback (handoff backend).
+ * Si agota el timeout, intenta `syncMyWebSubscription` (Stripe → RC) y espera un poco más.
  */
 export function waitForEntitlementActive(
   uid: string,
@@ -58,6 +70,7 @@ export function waitForEntitlementActive(
     let settled = false;
     let unsubscribe: Unsubscribe | null = null;
     let pollInterval: ReturnType<typeof setInterval> | null = null;
+    let healAttempted = false;
 
     const cleanup = () => {
       window.clearTimeout(timeoutId);
@@ -97,8 +110,31 @@ export function waitForEntitlementActive(
       }
     };
 
+    const tryHealFromStripe = async () => {
+      if (healAttempted || settled) return;
+      healAttempted = true;
+      try {
+        await syncMyWebSubscription();
+        // Dar tiempo al webhook RC → Firestore tras el import
+        for (let i = 0; i < 10 && !settled; i++) {
+          await new Promise((r) => setTimeout(r, 1500));
+          await pollStatus();
+          if (settled) return;
+          const snap = await getDoc(ref);
+          if (isPremiumMember(snap.data() as MemberDoc | undefined)) {
+            finish(snap.data() as MemberDoc);
+            return;
+          }
+        }
+      } catch {
+        // Si no hay sub en Stripe o falla el sync, cae al timeout normal
+      }
+    };
+
     const timeoutId = window.setTimeout(async () => {
       await pollStatus();
+      if (settled) return;
+      await tryHealFromStripe();
       if (!settled) {
         fail(new Error("Timeout waiting for premium activation"));
       }
