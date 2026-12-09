@@ -6,9 +6,11 @@ import {
 } from "./config";
 import { assertWebBillingPackage } from "./revenuecatDiagnostics";
 
-function subscriptionOptionWithoutTrial(pkg: Package): PurchaseOption | undefined {
+/** Prefiere la opción con trial (7 días), alineada con App Store / Play. */
+function subscriptionOptionWithTrial(pkg: Package): PurchaseOption | undefined {
   const options = Object.values(pkg.webBillingProduct?.subscriptionOptions ?? {});
-  return options.find((option) => !option.trial);
+  if (options.length === 0) return undefined;
+  return options.find((option) => Boolean(option.trial)) ?? options[0];
 }
 
 let configuredForUser: string | null = null;
@@ -94,9 +96,6 @@ export async function purchasePackage(
   assertWebBillingPackage(pkg);
 
   const discountCode = options?.discountCode?.trim() || undefined;
-  const purchaseOption = discountCode
-    ? subscriptionOptionWithoutTrial(pkg)
-    : undefined;
 
   const result = await Purchases.getSharedInstance().purchase({
     rcPackage: pkg,
@@ -105,7 +104,8 @@ export async function purchasePackage(
     defaultLocale: "es",
     discountCode,
     showDiscountCodeField: true,
-    purchaseOption,
+    // Misma lógica que tiendas: trial 7 días si el producto Web Billing lo ofrece
+    purchaseOption: subscriptionOptionWithTrial(pkg),
     skipSuccessPage: true,
   });
 

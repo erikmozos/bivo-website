@@ -1,6 +1,8 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 
 const STRIPE_API = "https://api.stripe.com/v1";
+/** Misma duración que App Store / Play (7 días). */
+const TRIAL_PERIOD_DAYS = 7;
 
 function clean(value: unknown, max = 500): string {
   if (typeof value !== "string") return "";
@@ -145,6 +147,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     sessionParams.set("line_items[0][price]", resolvedPriceId);
     sessionParams.set("line_items[0][quantity]", "1");
     sessionParams.set("subscription_data[metadata][app_user_id]", appUserId);
+    sessionParams.set(
+      "subscription_data[trial_period_days]",
+      String(TRIAL_PERIOD_DAYS)
+    );
     sessionParams.set("metadata[app_user_id]", appUserId);
     sessionParams.set("locale", "es");
     if (promotionCodeId) {
