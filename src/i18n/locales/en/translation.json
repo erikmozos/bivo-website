@@ -63,11 +63,10 @@
     "copyright": "© {startYear}–{endYear} Bivo Training S.L. All rights reserved."
   },
   "hero": {
-    "title": "The first personalized physical preparation app for racket sports.",
+    "title": "Perform better on court.",
     "subtitle": "Live like a person, train like a pro.",
-    "description": "Padel, tennis, pickleball or badminton: Bivo adapts to you.",
-    "tagline": "Train better, live better.",
-    "cta": "See what a personalized workout would look like for you, completely free",
+    "description": "Personalized physical preparation for padel, tennis, pickleball and badminton. It adapts to your level, your equipment and your schedule.",
+    "cta": "Create my free workout",
     "appScreens": {
       "alt": "Bivo app screen {index}"
     },
@@ -80,7 +79,9 @@
       "alt": "Bivo app demo video",
       "mute": "Mute video",
       "unmute": "Unmute video"
-    }
+    },
+    "titleAccent": "Get injured less.",
+    "ctaNote": "Ready in 2 minutes · 7-day free trial"
   },
   "whatIsBivo": {
     "heading": "What is Bivo?",

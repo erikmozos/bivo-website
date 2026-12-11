@@ -67,12 +67,10 @@ const HeroSection = () => {
             <h1 className="font-round text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
               {t("hero.title")}
               <br />
-              <span className="text-bivo-green">{t("hero.subtitle")}</span>
+              <span className="text-bivo-green">{t("hero.titleAccent")}</span>
             </h1>
-            <p className="text-xl mb-8 text-white/90">
+            <p className="text-xl mb-8 text-white/90 max-w-xl">
               {t("hero.description")}
-              <br />
-              <span className="text-bivo-green">{t("hero.tagline")}</span>
             </p>
 
             <div className="mb-10 flex flex-col items-start gap-4 max-w-xl">
@@ -82,6 +80,8 @@ const HeroSection = () => {
               >
                 {t("hero.cta")}
               </Link>
+              <p className="-mt-2 text-sm text-white/80">{t("hero.ctaNote")}</p>
+              <p className="text-base italic text-bivo-green">{t("hero.subtitle")}</p>
               <a
                 href={whatsappUrl(lang)}
                 target="_blank"
