@@ -4,7 +4,8 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useLocale } from "@/hooks/useLocale";
-import { getHomeSectionIds, translateSectionHash } from "@/lib/sectionIds";
+import { getHomeSectionIds, getSectionId, translateSectionHash } from "@/lib/sectionIds";
+import { whatsappUrl } from "@/lib/contact";
 import CoachPopover from "@/components/layout/CoachPopover";
 
 const Navbar = () => {
@@ -24,6 +25,12 @@ const Navbar = () => {
   };
 
   const handleMenuClick = (sectionId: string) => {
+    // "Contacto" ya no es una sección de la home: abre WhatsApp
+    if (sectionId === getSectionId(lang, "contact")) {
+      window.open(whatsappUrl(lang), "_blank", "noopener,noreferrer");
+      setIsMenuOpen(false);
+      return;
+    }
     const basePath = location.pathname.replace(/^\/(en|es)/, "") || "/";
     if (basePath === "/") {
       const element = document.getElementById(sectionId);

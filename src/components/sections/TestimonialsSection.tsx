@@ -1,5 +1,3 @@
-import { useState } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { APP_STORE_URL, GOOGLE_PLAY_URL } from "@/lib/storeLinks";
 
@@ -27,20 +25,16 @@ const StoreIcon = ({ store, size = 14 }: { store: Store; size?: number }) =>
     </svg>
   );
 
-const initials = (name: string) =>
-  name
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part[0])
-    .join("")
-    .toUpperCase();
-
-const VISIBLE = 3;
+// Vídeos de testimonios reales (los mismos que usa la landing de pádel)
+const videoSources = [
+  "/lp/padel/uploads/testimonial-nura.mp4",
+  "/lp/padel/uploads/testimonial-pedro.mp4",
+  "/lp/padel/uploads/testimonial-paloma.mp4",
+  "/lp/padel/uploads/testimonial-mila.mp4",
+];
 
 const TestimonialsSection = () => {
   const { t } = useTranslation();
-  const [index, setIndex] = useState(0);
 
   const testimonialsData = t("testimonials.list", { returnObjects: true }) as {
     name: string;
@@ -53,13 +47,18 @@ const TestimonialsSection = () => {
     name: item.name,
     text: item.text,
     translated: item.translated === true,
-    featured: i === 1,
   }));
 
-  const maxIndex = testimonials.length - VISIBLE;
+  const videosData = t("testimonials.videos.list", { returnObjects: true }) as {
+    name: string;
+    sport: string;
+  }[];
+  const videos = videosData
+    .map((video, i) => ({ ...video, src: videoSources[i] }))
+    .filter((video) => Boolean(video.src));
 
-  const prev = () => setIndex((i) => (i === 0 ? maxIndex : i - 1));
-  const next = () => setIndex((i) => (i === maxIndex ? 0 : i + 1));
+  // La franja se duplica para que el giro sea continuo
+  const strip = [...testimonials, ...testimonials];
 
   return (
     <section
@@ -111,143 +110,66 @@ const TestimonialsSection = () => {
           </div>
         </div>
 
-        <div className="relative max-w-5xl mx-auto" style={{ padding: "0 50px" }}>
-          <div
-            className="overflow-hidden"
-            style={{
-              maskImage:
-                "linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%)",
-            }}
-          >
-            <div
-              className="flex"
-              style={{
-                  gap: "24px",
-                  transform: `translateX(calc(-${index} * (100% / ${VISIBLE} + 8px)))`,
-                transition: "transform 0.6s cubic-bezier(0.4, 0, 0.2, 1)",
-              }}
-            >
-              {testimonials.map((tItem, i) => (
-                <div
-                  key={i}
-                  className="flex-shrink-0 flex flex-col"
-                  style={{
-                    flexBasis: `calc((100% - 48px) / ${VISIBLE})`,
-                    minHeight: "220px",
-                    background: "#141414",
-                    border: tItem.featured
-                      ? "1px solid rgba(57,255,20,0.45)"
-                      : "1px solid #1f1f1f",
-                    boxShadow: tItem.featured ? "0 0 40px rgba(57,255,20,0.08)" : undefined,
-                    borderRadius: "16px",
-                    padding: "28px 24px",
-                  }}
-                >
-                  <div className="flex items-center gap-3 mb-4">
-                    <span
-                      className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-bivo-green text-black"
-                      style={{ fontSize: "14px", fontWeight: 700 }}
-                      aria-hidden="true"
-                    >
-                      {initials(tItem.name)}
-                    </span>
-                    <div className="min-w-0">
-                      <div style={{ fontSize: "14px", fontWeight: 600, color: "#fff" }}>
-                        {tItem.name}
-                      </div>
-                      <div
-                        className="flex items-center gap-1.5"
-                        style={{ fontSize: "12px", color: "#9ca3af" }}
-                      >
-                        <StoreIcon store={tItem.store} size={12} />
-                        {t(`testimonials.source.${tItem.store}`)}
-                      </div>
-                    </div>
-                  </div>
-                  <div
-                    className="mb-2 text-bivo-green"
-                    style={{ fontSize: "13px", letterSpacing: "2px" }}
-                  >
-                    ★★★★★
-                  </div>
-                  <p
-                    className="flex-1"
-                    style={{
-                      fontSize: "14px",
-                      color: "#d1d5db",
-                      lineHeight: 1.6,
-                    }}
-                  >
-                    {tItem.text}
-                  </p>
-                  {tItem.translated && (
-                    <p className="mt-3" style={{ fontSize: "11px", color: "#6b7280" }}>
-                      {t("testimonials.translated")}
-                    </p>
-                  )}
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="flex items-center justify-center gap-6 mt-9">
-            <button
-              onClick={prev}
-              aria-label={t("testimonials.navigation.prev")}
-              className="testi-nav-btn w-10 h-10 rounded-full flex items-center justify-center transition-all"
-              style={{
-                background: "rgba(255,255,255,0.05)",
-                border: "1px solid rgba(255,255,255,0.15)",
-                color: "#fff",
-              }}
-            >
-              <ChevronLeft size={18} />
-            </button>
-
-            <div className="flex gap-2">
-              {Array.from({ length: maxIndex + 1 }).map((_, i) => (
-                <button
-                  key={i}
-                  onClick={() => setIndex(i)}
-                  aria-label={t("testimonials.navigation.group", { index: i + 1 })}
-                  style={{
-                    width: i === index ? "26px" : "8px",
-                    height: "8px",
-                    borderRadius: i === index ? "4px" : "50%",
-                    background:
-                      i === index ? "#39ff14" : "rgba(255,255,255,0.2)",
-                    border: 0,
-                    transition: "all 0.3s",
-                    cursor: "pointer",
-                    padding: 0,
-                  }}
-                />
-              ))}
-            </div>
-
-            <button
-              onClick={next}
-              aria-label={t("testimonials.navigation.next")}
-              className="testi-nav-btn w-10 h-10 rounded-full flex items-center justify-center transition-all"
-              style={{
-                background: "rgba(255,255,255,0.05)",
-                border: "1px solid rgba(255,255,255,0.15)",
-                color: "#fff",
-              }}
-            >
-              <ChevronRight size={18} />
-            </button>
-          </div>
-        </div>
       </div>
 
-      <style>{`
-        .testi-nav-btn:not(:disabled):hover {
-          background: #39ff14 !important;
-          color: #000 !important;
-          border-color: #39ff14 !important;
-        }
-      `}</style>
+      <div
+        className="group relative"
+        style={{
+          maskImage:
+            "linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%)",
+          WebkitMaskImage:
+            "linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%)",
+        }}
+      >
+        <ul className="flex w-max gap-4 animate-marquee-slow group-hover:[animation-play-state:paused] motion-reduce:animate-none">
+          {strip.map((tItem, i) => (
+            <li
+              key={i}
+              aria-hidden={i >= testimonials.length}
+              className="flex w-[300px] md:w-[360px] shrink-0 flex-col justify-between rounded-xl px-5 py-4"
+              style={{ background: "#141414", border: "1px solid #1f1f1f" }}
+            >
+              <p className="line-clamp-3" style={{ fontSize: "14px", color: "#d1d5db", lineHeight: 1.5 }}>
+                {tItem.text}
+              </p>
+              <div className="mt-3 flex items-center justify-between gap-3" style={{ fontSize: "12px" }}>
+                <span className="flex min-w-0 items-center gap-1.5" style={{ color: "#9ca3af" }}>
+                  <StoreIcon store={tItem.store} size={12} />
+                  <span className="truncate font-semibold text-white">{tItem.name}</span>
+                  {tItem.translated && <span className="truncate">· {t("testimonials.translated")}</span>}
+                </span>
+                <span className="shrink-0 text-bivo-green" style={{ letterSpacing: "2px" }} aria-label="5/5">
+                  ★★★★★
+                </span>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {videos.length > 0 && (
+        <div className="container mx-auto px-4 mt-16">
+          <h3 className="font-round text-2xl font-bold text-center mb-8">
+            {t("testimonials.videos.heading")}
+          </h3>
+          <div className="mx-auto grid max-w-5xl grid-cols-2 gap-4 md:grid-cols-4">
+            {videos.map((video) => (
+              <figure key={video.src} className="flex flex-col gap-2">
+                <video
+                  src={`${video.src}#t=0.1`}
+                  controls
+                  playsInline
+                  preload="metadata"
+                  className="aspect-[9/16] w-full rounded-xl bg-[#141414] object-cover"
+                />
+                <figcaption className="text-center text-sm text-gray-300">
+                  <span className="font-semibold text-white">{video.name}</span> · {video.sport}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      )}
     </section>
   );
 };

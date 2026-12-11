@@ -1,9 +1,10 @@
-import { ArrowDown } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { ArrowDown, Volume2, VolumeX } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { useLocale } from "@/hooks/useLocale";
-import { APP_SCREEN_CAROUSEL } from "@/lib/appScreenCarousel";
+import { getSectionId } from "@/lib/sectionIds";
+import { whatsappUrl, WhatsAppIcon } from "@/lib/contact";
 
 const HERO_IMAGES = [
   "Fitness-dona.jpg",
@@ -13,12 +14,14 @@ const HERO_IMAGES = [
   "Tenis.jpg",
 ];
 
-const SLIDE_INTERVAL_MS = 3000;
+// El vídeo demo arranca unos segundos después de que el usuario entre en la web
+const VIDEO_START_DELAY_MS = 2000;
 
 const HeroSection = () => {
   const { t } = useTranslation();
-  const { localePath } = useLocale();
-  const [activeSlide, setActiveSlide] = useState(0);
+  const { localePath, lang } = useLocale();
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [isMuted, setIsMuted] = useState(true);
 
   const randomImage = useMemo(() => {
     const idx = Math.floor(Math.random() * HERO_IMAGES.length);
@@ -26,11 +29,24 @@ const HeroSection = () => {
   }, []);
 
   useEffect(() => {
-    const timer = setInterval(() => {
-      setActiveSlide((prev) => (prev + 1) % APP_SCREEN_CAROUSEL.length);
-    }, SLIDE_INTERVAL_MS);
-    return () => clearInterval(timer);
+    const timer = window.setTimeout(() => {
+      const video = videoRef.current;
+      if (!video) return;
+      video.muted = true;
+      void video.play().catch(() => {
+        /* el navegador puede bloquear el autoplay: se queda el póster */
+      });
+    }, VIDEO_START_DELAY_MS);
+    return () => window.clearTimeout(timer);
   }, []);
+
+  const toggleSound = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    video.muted = !video.muted;
+    setIsMuted(video.muted);
+    if (video.paused) void video.play().catch(() => undefined);
+  };
 
   return (
     <section className="relative min-h-screen flex items-center bg-white py-20 pt-28 overflow-hidden">
@@ -59,17 +75,32 @@ const HeroSection = () => {
               <span className="text-bivo-green">{t("hero.tagline")}</span>
             </p>
 
-            <div className="mb-10">
+            <div className="mb-10 flex flex-col items-start gap-4 max-w-xl">
               <Link
                 to={localePath("/onboarding")}
                 className="inline-flex items-center justify-center text-center bg-bivo-green text-black px-8 py-3 rounded-lg font-extrabold text-lg leading-snug max-w-xl hover:bg-opacity-90 transition-all transform hover:scale-105"
               >
                 {t("hero.cta")}
               </Link>
+              <a
+                href={whatsappUrl(lang)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-3 rounded-full border border-white/15 bg-black/70 py-2 pl-2 pr-5 text-base font-semibold text-white backdrop-blur-sm transition-colors hover:border-[#25D366]"
+              >
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#25D366] text-white">
+                  <WhatsAppIcon size={22} />
+                </span>
+                {t("hero.whatsapp")}
+              </a>
             </div>
 
             <div className="mt-8 flex justify-center lg:justify-start">
-              <a href="#about" className="animate-bounce">
+              <a
+                href={`#${getSectionId(lang, "alliances")}`}
+                aria-label={t("hero.scrollDown")}
+                className="animate-bounce"
+              >
                 <ArrowDown size={32} className="text-bivo-green" />
               </a>
             </div>
@@ -77,37 +108,27 @@ const HeroSection = () => {
 
           <div className="lg:w-1/2 flex flex-col items-center">
             <div className="relative w-[260px] sm:w-[280px] md:w-[300px]">
-              <div className="relative rounded-[2.5rem] border-[6px] border-gray-800 bg-black shadow-2xl overflow-hidden aspect-[9/19.5]">
-                <div className="absolute inset-0 overflow-hidden">
-                  {APP_SCREEN_CAROUSEL.map((src, index) => (
-                    <img
-                      key={src}
-                      src={src}
-                      alt={t("hero.appScreens.alt", { index: index + 1 })}
-                      className={`absolute left-1/2 top-1/2 h-[108%] w-[108%] max-w-none -translate-x-1/2 -translate-y-1/2 object-cover object-center transition-opacity duration-700 ease-in-out ${
-                        index === activeSlide ? "opacity-100" : "opacity-0"
-                      }`}
-                    />
-                  ))}
-                </div>
-                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-24 h-5 bg-gray-800 rounded-b-xl z-20" />
-              </div>
-            </div>
-
-            <div className="flex gap-2 mt-6">
-              {APP_SCREEN_CAROUSEL.map((_, index) => (
-                <button
-                  key={index}
-                  type="button"
-                  onClick={() => setActiveSlide(index)}
-                  aria-label={t("hero.slideIndicator.aria", { index: index + 1 })}
-                  className={`w-2.5 h-2.5 rounded-full transition-all ${
-                    index === activeSlide
-                      ? "bg-bivo-green scale-125"
-                      : "bg-white/40 hover:bg-white/60"
-                  }`}
+              <div className="relative rounded-[2.5rem] border-[6px] border-gray-800 bg-black shadow-2xl overflow-hidden aspect-[9/16]">
+                <video
+                  ref={videoRef}
+                  src="/video/hero-demo.mp4"
+                  poster="/video/hero-demo-poster.jpg"
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
+                  aria-label={t("hero.video.alt")}
+                  className="absolute inset-0 h-full w-full object-cover"
                 />
-              ))}
+                <button
+                  type="button"
+                  onClick={toggleSound}
+                  aria-label={isMuted ? t("hero.video.unmute") : t("hero.video.mute")}
+                  className="absolute bottom-3 right-3 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-black/60 text-white backdrop-blur-sm transition-colors hover:text-bivo-green"
+                >
+                  {isMuted ? <VolumeX size={18} /> : <Volume2 size={18} />}
+                </button>
+              </div>
             </div>
           </div>
         </div>

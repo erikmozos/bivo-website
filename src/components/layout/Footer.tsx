@@ -3,7 +3,8 @@ import { openCookiePreferences } from "@/components/ConsentBanner";
 import { useTranslation } from "react-i18next";
 import { useLocale } from "@/hooks/useLocale";
 import { useLegalPath } from "@/hooks/useLegalPath";
-import { getHomeSectionIds } from "@/lib/sectionIds";
+import { getHomeSectionIds, getSectionId } from "@/lib/sectionIds";
+import { whatsappUrl } from "@/lib/contact";
 import { APP_STORE_URL, GOOGLE_PLAY_URL, APP_DOWNLOAD_QR } from "@/lib/storeLinks";
 import { coachLandingUrl } from "@/lib/coachLinks";
 
@@ -22,6 +23,11 @@ const Footer = () => {
   const sectionIds = getHomeSectionIds(lang);
 
   const handleQuickLink = (sectionId: string) => {
+    // "Contacto" ya no es una sección de la home: abre WhatsApp
+    if (sectionId === getSectionId(lang, "contact")) {
+      window.open(whatsappUrl(lang), "_blank", "noopener,noreferrer");
+      return;
+    }
     const basePath = location.pathname.replace(/^\/(en|es)/, "") || "/";
     if (basePath === "/") {
       const element = document.getElementById(sectionId);

@@ -1,7 +1,6 @@
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import HeroSection from "@/components/sections/HeroSection";
-import WhatIsBivoSection from "@/components/sections/WhatIsBivoSection";
 import HowItWorksSection from "@/components/sections/HowItWorksSection";
 import AlliancesSection from "@/components/sections/AlliancesSection";
 import CoachSection from "@/components/sections/CoachSection";
@@ -9,7 +8,6 @@ import RecognitionsSection from "@/components/sections/RecognitionsSection";
 import TestimonialsSection from "@/components/sections/TestimonialsSection";
 import PricingSection from "@/components/sections/PricingSection";
 import TeamSection from "@/components/sections/TeamSection";
-import ContactSection from "@/components/sections/ContactSection";
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { useLocale } from "@/hooks/useLocale";
@@ -48,15 +46,13 @@ const Index = () => {
 
       <main className="flex-grow">
         <HeroSection />
-        <WhatIsBivoSection />
-        <HowItWorksSection />
         <AlliancesSection />
+        <HowItWorksSection />
         <CoachSection />
         <RecognitionsSection />
         <TestimonialsSection />
         <PricingSection />
         <TeamSection />
-        <ContactSection />
       </main>
 
       <Footer />

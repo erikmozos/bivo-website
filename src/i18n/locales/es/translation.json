@@ -63,16 +63,23 @@
     "copyright": "© {startYear}–{endYear} Bivo Training S.L. Todos los derechos reservados."
   },
   "hero": {
-    "title": "Primera smart app con IA de preparación física en deportes de raqueta.",
+    "title": "Primera app de preparación física personalizada en deportes de raqueta.",
     "subtitle": "Live like a person, train like a pro.",
     "description": "Pádel, tenis, pickleball o bádminton: Bivo se adapta a ti.",
     "tagline": "Entrena mejor, vive mejor.",
-    "cta": "Genera y mira tu entrenamiento personalizado ahora",
+    "cta": "Mira cómo sería un entrenamiento personalizado para ti totalmente gratis",
     "appScreens": {
       "alt": "Pantalla de la app Bivo {index}"
     },
     "slideIndicator": {
       "aria": "Ir a pantalla {index}"
+    },
+    "whatsapp": "¿Tienes alguna duda? ¡Escríbenos!",
+    "scrollDown": "Ir a alianzas y colaboraciones",
+    "video": {
+      "alt": "Vídeo demo de la app Bivo",
+      "mute": "Silenciar vídeo",
+      "unmute": "Activar sonido del vídeo"
     }
   },
   "whatIsBivo": {
@@ -176,13 +183,19 @@
       {
         "name": "EmprenBIT",
         "description": "Formamos parte del programa EmprenBIT de la Fundació BIT, que acompaña a startups tecnológicas de las Islas Baleares en sus primeras etapas de crecimiento."
+      },
+      {
+        "name": "Federación Canaria de Bádminton",
+        "description": "Colaboración con la Federación Canaria de Bádminton."
       }
     ],
     "navigation": {
       "prev": "Alianza anterior",
       "next": "Siguiente alianza",
       "slide": "Ir a la alianza {index}"
-    }
+    },
+    "statNumber": "+1.277",
+    "statLabel": "jugadores registrados en Bivo"
   },
   "coachSection": {
     "eyebrow": "Para clubes, academias, entrenadores y federaciones",
@@ -250,6 +263,27 @@
       "prev": "Anterior",
       "next": "Siguiente",
       "group": "Ir al grupo {index}"
+    },
+    "videos": {
+      "heading": "Escúchalo de quien ya entrena con Bivo",
+      "list": [
+        {
+          "name": "Nura",
+          "sport": "Pádel"
+        },
+        {
+          "name": "Pedro",
+          "sport": "Pádel"
+        },
+        {
+          "name": "Paloma",
+          "sport": "Pádel"
+        },
+        {
+          "name": "Mila",
+          "sport": "Pádel"
+        }
+      ]
     }
   },
   "pricing": {
