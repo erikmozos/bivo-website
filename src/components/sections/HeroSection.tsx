@@ -20,7 +20,20 @@ const HeroSection = () => {
   const { t } = useTranslation();
   const { localePath, lang } = useLocale();
   const videoRef = useRef<HTMLVideoElement>(null);
+  const whatsappRef = useRef<HTMLAnchorElement>(null);
   const [isMuted, setIsMuted] = useState(true);
+  const [showFloatingWhatsapp, setShowFloatingWhatsapp] = useState(false);
+
+  // Cuando el botón de WhatsApp del hero sale de pantalla, aparece el círculo flotante
+  useEffect(() => {
+    const target = whatsappRef.current;
+    if (!target || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(([entry]) => {
+      setShowFloatingWhatsapp(!entry.isIntersecting && entry.boundingClientRect.top < 0);
+    });
+    observer.observe(target);
+    return () => observer.disconnect();
+  }, []);
 
   const randomImage = useMemo(() => {
     const idx = Math.floor(Math.random() * HERO_IMAGES.length);
@@ -82,6 +95,7 @@ const HeroSection = () => {
               <p className="-mt-2 text-sm text-white/80">{t("hero.ctaNote")}</p>
               <p className="text-base italic text-bivo-green">{t("hero.subtitle")}</p>
               <a
+                ref={whatsappRef}
                 href={whatsappUrl(lang)}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -127,6 +141,20 @@ const HeroSection = () => {
           </div>
         </div>
       </div>
+      <a
+        href={whatsappUrl(lang)}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={t("hero.whatsapp")}
+        title={t("hero.whatsapp")}
+        tabIndex={showFloatingWhatsapp ? 0 : -1}
+        aria-hidden={!showFloatingWhatsapp}
+        className={`fixed bottom-5 left-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg shadow-black/30 transition-all duration-300 hover:scale-105 ${
+          showFloatingWhatsapp ? "opacity-100 translate-y-0" : "pointer-events-none opacity-0 translate-y-4"
+        }`}
+      >
+        <WhatsAppIcon size={30} />
+      </a>
     </section>
   );
 };
