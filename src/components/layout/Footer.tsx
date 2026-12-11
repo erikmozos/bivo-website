@@ -4,7 +4,8 @@ import { useTranslation } from "react-i18next";
 import { useLocale } from "@/hooks/useLocale";
 import { useLegalPath } from "@/hooks/useLegalPath";
 import { getHomeSectionIds, getSectionId } from "@/lib/sectionIds";
-import { whatsappUrl } from "@/lib/contact";
+import { whatsappUrl, WhatsAppIcon } from "@/lib/contact";
+import { Mail, MapPin } from "lucide-react";
 import { APP_STORE_URL, GOOGLE_PLAY_URL, APP_DOWNLOAD_QR } from "@/lib/storeLinks";
 import { coachLandingUrl } from "@/lib/coachLinks";
 
@@ -21,13 +22,13 @@ const Footer = () => {
   const quickLinks = t("footer.quickLinks.links", { returnObjects: true }) as string[];
   const legalLinks = t("footer.legal.links", { returnObjects: true }) as string[];
   const sectionIds = getHomeSectionIds(lang);
+  const contactSites = t("contact.info.sites", { returnObjects: true }) as {
+    place: string;
+    venue: string;
+    url: string;
+  }[];
 
   const handleQuickLink = (sectionId: string) => {
-    // "Contacto" ya no es una sección de la home: abre WhatsApp
-    if (sectionId === getSectionId(lang, "contact")) {
-      window.open(whatsappUrl(lang), "_blank", "noopener,noreferrer");
-      return;
-    }
     const basePath = location.pathname.replace(/^\/(en|es)/, "") || "/";
     if (basePath === "/") {
       const element = document.getElementById(sectionId);
@@ -43,7 +44,7 @@ const Footer = () => {
   return (
     <footer className="bg-black text-white py-12">
       <div className="container mx-auto px-4">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           <div>
             <h3 className="font-round text-xl font-bold mb-4">
               <span className="text-bivo-green">{t("footer.brand")}</span>
@@ -155,6 +156,62 @@ const Footer = () => {
                 >
                   {legalLinks[3]}
                 </button>
+              </li>
+            </ul>
+          </div>
+
+          <div
+            id={getSectionId(lang, "contact")}
+            className="scroll-mt-28 rounded-2xl border border-white/15 bg-white/[0.03] p-6"
+          >
+            <h4 className="font-round text-lg font-bold mb-5">{t("contact.info.title")}</h4>
+            <ul className="space-y-5 text-sm">
+              <li>
+                <a
+                  href="mailto:hello@bivotraining.com"
+                  className="group flex items-start gap-3 text-gray-300 hover:text-bivo-green transition-colors"
+                >
+                  <Mail size={20} className="mt-0.5 shrink-0 text-bivo-green" aria-hidden />
+                  <span>
+                    <span className="block font-semibold text-white">{t("contact.info.email")}</span>
+                    hello@bivotraining.com
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href={whatsappUrl(lang)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-start gap-3 text-gray-300 hover:text-bivo-green transition-colors"
+                >
+                  <span className="mt-0.5 shrink-0 text-[#25D366]">
+                    <WhatsAppIcon size={20} />
+                  </span>
+                  <span>
+                    <span className="block font-semibold text-white">WhatsApp</span>
+                    +34 627 729 429
+                  </span>
+                </a>
+              </li>
+              <li className="flex items-start gap-3 text-gray-300">
+                <MapPin size={20} className="mt-0.5 shrink-0 text-bivo-green" aria-hidden />
+                <span>
+                  <span className="block font-semibold text-white">{t("contact.info.location")}</span>
+                  {contactSites.map((site, i) => (
+                    <span key={site.url}>
+                      {i > 0 && " · "}
+                      <a
+                        href={site.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="hover:text-bivo-green transition-colors"
+                      >
+                        {site.place} ({site.venue})
+                      </a>
+                    </span>
+                  ))}
+                </span>
               </li>
             </ul>
           </div>
