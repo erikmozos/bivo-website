@@ -40,13 +40,9 @@ const AlliancesSection = () => {
       className="bg-black py-16 text-white overflow-hidden"
     >
       <div className="container mx-auto px-4 text-center">
-        <h2 className="font-round text-3xl md:text-4xl font-bold uppercase leading-tight">
-          <span className="text-bivo-green">{t("alliances.statNumber")}</span>{" "}
-          {t("alliances.statLabel")}
-        </h2>
-        <p className="mt-4 text-xs md:text-sm font-semibold uppercase tracking-[0.25em] text-gray-400">
+        <h2 className="font-round text-3xl md:text-4xl font-bold">
           {t("alliances.heading")}
-        </p>
+        </h2>
       </div>
 
       <div

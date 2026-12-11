@@ -1,4 +1,6 @@
 import { useTranslation } from "react-i18next";
+import { useLocale } from "@/hooks/useLocale";
+import { getSectionId } from "@/lib/sectionIds";
 import { APP_STORE_URL, GOOGLE_PLAY_URL } from "@/lib/storeLinks";
 
 type Store = "appStore" | "googlePlay";
@@ -36,6 +38,7 @@ const videoSources = [
 
 const TestimonialsSection = () => {
   const { t } = useTranslation();
+  const { lang } = useLocale();
 
   const testimonialsData = t("testimonials.list", { returnObjects: true }) as {
     name: string;
@@ -63,7 +66,7 @@ const TestimonialsSection = () => {
 
   return (
     <section
-      id="testimonios"
+      id={getSectionId(lang, "testimonials")}
       className="py-20 text-white overflow-hidden"
       style={{ background: "#0a0a0a" }}
     >

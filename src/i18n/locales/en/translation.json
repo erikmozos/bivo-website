@@ -5,6 +5,7 @@
       "How it works",
       "Alliances",
       "Recognition",
+      "Testimonials",
       "Team",
       "Contact"
     ],
@@ -42,6 +43,7 @@
         "How it works",
         "Alliances",
         "Recognition",
+        "Testimonials",
         "Team",
         "Contact"
       ]
@@ -74,7 +76,6 @@
       "aria": "Go to screen {index}"
     },
     "whatsapp": "Any questions? Message us!",
-    "scrollDown": "Go to alliances and collaborations",
     "video": {
       "alt": "Bivo app demo video",
       "mute": "Mute video",

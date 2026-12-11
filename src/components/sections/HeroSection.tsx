@@ -1,9 +1,8 @@
-import { ArrowDown, Volume2, VolumeX } from "lucide-react";
+import { Volume2, VolumeX } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { useLocale } from "@/hooks/useLocale";
-import { getSectionId } from "@/lib/sectionIds";
 import { whatsappUrl, WhatsAppIcon } from "@/lib/contact";
 
 const HERO_IMAGES = [
@@ -95,15 +94,10 @@ const HeroSection = () => {
               </a>
             </div>
 
-            <div className="mt-8 flex justify-center lg:justify-start">
-              <a
-                href={`#${getSectionId(lang, "alliances")}`}
-                aria-label={t("hero.scrollDown")}
-                className="animate-bounce"
-              >
-                <ArrowDown size={32} className="text-bivo-green" />
-              </a>
-            </div>
+            <p className="font-round text-xl md:text-2xl font-bold uppercase leading-tight">
+              <span className="text-bivo-green">{t("alliances.statNumber")}</span>{" "}
+              {t("alliances.statLabel")}
+            </p>
           </div>
 
           <div className="lg:w-1/2 flex flex-col items-center">

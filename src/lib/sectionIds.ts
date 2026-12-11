@@ -3,6 +3,7 @@ export const HOME_NAV_SECTIONS = [
   "howItWorks",
   "alliances",
   "recognition",
+  "testimonials",
   "team",
   "contact",
 ] as const;
@@ -15,6 +16,7 @@ const SECTION_IDS = {
     howItWorks: "como-funciona",
     alliances: "alianzas",
     recognition: "reconocimientos",
+    testimonials: "testimonios",
     team: "equipo",
     contact: "contacto",
   },
@@ -23,6 +25,7 @@ const SECTION_IDS = {
     howItWorks: "how-it-works",
     alliances: "alliances",
     recognition: "recognition",
+    testimonials: "testimonials",
     team: "team",
     contact: "contact",
   },

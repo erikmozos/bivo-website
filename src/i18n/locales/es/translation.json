@@ -5,6 +5,7 @@
       "Cómo funciona",
       "Alianzas",
       "Reconocimientos",
+      "Testimonios",
       "Equipo",
       "Contacto"
     ],
@@ -42,6 +43,7 @@
         "Cómo funciona",
         "Alianzas",
         "Reconocimientos",
+        "Testimonios",
         "Equipo",
         "Contacto"
       ]
@@ -74,7 +76,6 @@
       "aria": "Ir a pantalla {index}"
     },
     "whatsapp": "¿Tienes alguna duda? ¡Escríbenos!",
-    "scrollDown": "Ir a alianzas y colaboraciones",
     "video": {
       "alt": "Vídeo demo de la app Bivo",
       "mute": "Silenciar vídeo",
