@@ -279,12 +279,16 @@
           "sport": "Padel"
         },
         {
-          "name": "Paloma",
-          "sport": "Padel"
+          "name": "Vicent Martínez",
+          "sport": "Balearic Federation"
         },
         {
-          "name": "Mila",
-          "sport": "Padel"
+          "name": "Sara Chumillas",
+          "sport": "Pickleball"
+        },
+        {
+          "name": "Coach",
+          "sport": "Tennis club"
         }
       ]
     }

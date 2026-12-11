@@ -276,12 +276,16 @@
           "sport": "Pádel"
         },
         {
-          "name": "Paloma",
-          "sport": "Pádel"
+          "name": "Vicent Martínez",
+          "sport": "Federación Balear"
         },
         {
-          "name": "Mila",
-          "sport": "Pádel"
+          "name": "Sara Chumillas",
+          "sport": "Pickleball"
+        },
+        {
+          "name": "Entrenador",
+          "sport": "Club de tenis"
         }
       ]
     }

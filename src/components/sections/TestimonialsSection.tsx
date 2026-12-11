@@ -25,12 +25,13 @@ const StoreIcon = ({ store, size = 14 }: { store: Store; size?: number }) =>
     </svg>
   );
 
-// Vídeos de testimonios reales (los mismos que usa la landing de pádel)
+// Vídeos de testimonios reales, en el mismo orden que testimonials.videos.list
 const videoSources = [
   "/lp/padel/uploads/testimonial-nura.mp4",
   "/lp/padel/uploads/testimonial-pedro.mp4",
-  "/lp/padel/uploads/testimonial-paloma.mp4",
-  "/lp/padel/uploads/testimonial-mila.mp4",
+  "/video/testimonios/testimonio-vicent-federacion.mp4",
+  "/lp/padel/uploads/testimonial-sara.mp4",
+  "/video/testimonios/testimonio-club-tenis.mp4",
 ];
 
 const TestimonialsSection = () => {
@@ -152,7 +153,7 @@ const TestimonialsSection = () => {
           <h3 className="font-round text-2xl font-bold text-center mb-8">
             {t("testimonials.videos.heading")}
           </h3>
-          <div className="mx-auto grid max-w-5xl grid-cols-2 gap-4 md:grid-cols-4">
+          <div className="mx-auto grid max-w-6xl grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5">
             {videos.map((video) => (
               <figure key={video.src} className="flex flex-col gap-2">
                 <video
@@ -160,7 +161,7 @@ const TestimonialsSection = () => {
                   controls
                   playsInline
                   preload="metadata"
-                  className="aspect-[9/16] w-full rounded-xl bg-[#141414] object-cover"
+                  className="aspect-[4/5] w-full rounded-xl bg-[#141414] object-cover object-[center_20%]"
                 />
                 <figcaption className="text-center text-sm text-gray-300">
                   <span className="font-semibold text-white">{video.name}</span> · {video.sport}
