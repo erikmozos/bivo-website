@@ -111,12 +111,8 @@ const HeroSection = () => {
           </div>
 
           <div className="lg:w-1/2 flex flex-col items-center">
-            <div className="relative w-[260px] sm:w-[290px] lg:w-[310px]">
-              <div className="relative aspect-[9/19.5] rounded-[3rem] border-[10px] border-[#1c1c1e] bg-black shadow-[0_30px_80px_-20px_rgba(0,0,0,0.8)] ring-1 ring-white/15 overflow-hidden">
-                <span
-                  aria-hidden
-                  className="absolute left-1/2 top-2.5 z-20 h-[26px] w-[32%] -translate-x-1/2 rounded-full bg-black"
-                />
+            <div className="relative w-[290px] sm:w-[320px] lg:w-[360px]">
+              <div className="relative aspect-[9/16] rounded-[3rem] border-[10px] border-[#1c1c1e] bg-black shadow-[0_30px_80px_-20px_rgba(0,0,0,0.8)] ring-1 ring-white/15 overflow-hidden">
                 <video
                   ref={videoRef}
                   src="/video/hero-demo.mp4"
@@ -126,7 +122,7 @@ const HeroSection = () => {
                   playsInline
                   preload="metadata"
                   aria-label={t("hero.video.alt")}
-                  className="absolute inset-0 h-full w-full object-contain"
+                  className="absolute inset-0 h-full w-full object-cover"
                 />
                 <button
                   type="button"
