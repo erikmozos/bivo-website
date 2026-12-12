@@ -13,14 +13,14 @@ const CoachSection = () => {
   return (
     <section id="bivo-coach" className="py-20 bg-black text-white overflow-hidden">
       <div className="container mx-auto px-4">
+        <h2 className="font-round text-3xl font-bold text-center text-white mb-12">
+          {t("coachSection.eyebrow")}
+        </h2>
         <div className="grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-12 lg:gap-16 items-center max-w-6xl mx-auto">
           <div>
-            <p className="inline-flex items-center rounded-full border border-bivo-green/40 bg-bivo-green/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-bivo-green mb-6">
-              {t("coachSection.eyebrow")}
-            </p>
-            <h2 className="font-round text-4xl md:text-5xl font-bold mb-4">
+            <h3 className="font-round text-4xl md:text-5xl font-bold mb-4">
               <span className="text-bivo-green">{t("coachSection.heading")}</span>
-            </h2>
+            </h3>
             <p className="text-xl md:text-2xl font-semibold leading-snug mb-5">
               {t("coachSection.subheading")}
             </p>

@@ -85,7 +85,7 @@ const HeroSection = () => {
               {t("hero.description")}
             </p>
 
-            <div className="mb-10 flex flex-col items-start gap-4 max-w-xl">
+            <div className="flex flex-col items-start gap-4 max-w-xl">
               <Link
                 to={localePath("/onboarding")}
                 className="inline-flex items-center justify-center text-center bg-bivo-green text-black px-8 py-3 rounded-lg font-extrabold text-lg leading-snug max-w-xl hover:bg-opacity-90 transition-all transform hover:scale-105"
@@ -93,7 +93,7 @@ const HeroSection = () => {
                 {t("hero.cta")}
               </Link>
               <p className="-mt-2 text-sm text-white/80">{t("hero.ctaNote")}</p>
-              <p className="text-base italic text-bivo-green">{t("hero.subtitle")}</p>
+              <p className="text-lg md:text-xl italic text-bivo-green">{t("hero.subtitle")}</p>
               <a
                 ref={whatsappRef}
                 href={whatsappUrl(lang)}
@@ -108,15 +108,15 @@ const HeroSection = () => {
               </a>
             </div>
 
-            <p className="font-round text-xl md:text-2xl font-bold uppercase leading-tight">
-              <span className="text-bivo-green">{t("alliances.statNumber")}</span>{" "}
-              {t("alliances.statLabel")}
-            </p>
           </div>
 
           <div className="lg:w-1/2 flex flex-col items-center">
-            <div className="relative w-[260px] sm:w-[280px] md:w-[300px]">
-              <div className="relative rounded-[2.5rem] border-[6px] border-gray-800 bg-black shadow-2xl overflow-hidden aspect-[9/16]">
+            <div className="relative w-[260px] sm:w-[290px] lg:w-[310px]">
+              <div className="relative aspect-[9/19.5] rounded-[3rem] border-[10px] border-[#1c1c1e] bg-black shadow-[0_30px_80px_-20px_rgba(0,0,0,0.8)] ring-1 ring-white/15 overflow-hidden">
+                <span
+                  aria-hidden
+                  className="absolute left-1/2 top-2.5 z-20 h-[26px] w-[32%] -translate-x-1/2 rounded-full bg-black"
+                />
                 <video
                   ref={videoRef}
                   src="/video/hero-demo.mp4"
@@ -126,19 +126,29 @@ const HeroSection = () => {
                   playsInline
                   preload="metadata"
                   aria-label={t("hero.video.alt")}
-                  className="absolute inset-0 h-full w-full object-cover"
+                  className="absolute inset-0 h-full w-full object-contain"
                 />
                 <button
                   type="button"
                   onClick={toggleSound}
                   aria-label={isMuted ? t("hero.video.unmute") : t("hero.video.mute")}
-                  className="absolute bottom-3 right-3 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-black/60 text-white backdrop-blur-sm transition-colors hover:text-bivo-green"
+                  className="absolute bottom-4 right-4 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-black/60 text-white backdrop-blur-sm transition-colors hover:text-bivo-green"
                 >
                   {isMuted ? <VolumeX size={18} /> : <Volume2 size={18} />}
                 </button>
               </div>
             </div>
           </div>
+        </div>
+
+        {/* Cifra de jugadores: centrada bajo el hero y cruzada por una línea */}
+        <div className="mt-12 flex items-center gap-4 md:gap-6">
+          <span aria-hidden className="h-px min-w-[28px] flex-1 bg-gradient-to-r from-transparent to-bivo-green/70" />
+          <p className="font-round text-center text-lg md:text-2xl font-bold uppercase leading-tight tracking-wide">
+            <span className="text-bivo-green text-2xl md:text-4xl">{t("alliances.statNumber")}</span>{" "}
+            {t("alliances.statLabel")}
+          </p>
+          <span aria-hidden className="h-px min-w-[28px] flex-1 bg-gradient-to-l from-transparent to-bivo-green/70" />
         </div>
       </div>
       <a

@@ -3,12 +3,13 @@ import { useTranslation } from "react-i18next";
 import { useLocale } from "@/hooks/useLocale";
 import { getSectionId } from "@/lib/sectionIds";
 
+// Capturas reales de la app (iPhone), en el orden de howItWorks.steps
 const stepImages = [
-  { ext: "png", file: "01-valora" },
-  { ext: "jpg", file: "02-entrenamiento" },
-  { ext: "png", file: "03-mejora" },
-  { ext: "png", file: "04-calendario" },
-  { ext: "png", file: "05-adapta" },
+  "/img2/flow/iphone/01-valora.jpg",
+  "/img2/flow/iphone/02-entrenamiento.jpg",
+  "/img2/flow/iphone/03-estadisticas.jpg",
+  "/img2/flow/iphone/04-calendario.jpg",
+  "/img2/flow/iphone/05-dolores.jpg",
 ];
 
 const HowItWorksSection = () => {
@@ -24,7 +25,7 @@ const HowItWorksSection = () => {
     number: index + 1,
     title: step.title,
     description: step.description,
-    image: `/img2/flow/${stepImages[index].file}.${stepImages[index].ext}`,
+    image: stepImages[index],
   }));
 
   return (
@@ -48,67 +49,43 @@ const HowItWorksSection = () => {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5 mt-10">
+        <ol className="mt-12 -mx-4 flex snap-x snap-mandatory gap-6 overflow-x-auto px-4 pb-6 lg:mx-0 lg:grid lg:grid-cols-5 lg:gap-6 lg:overflow-visible lg:px-0">
           {steps.map((step) => (
-            <div
+            <li
               key={step.number}
-              className="flow-card group relative overflow-hidden rounded-2xl flex flex-col justify-end p-6"
-              style={{
-                minHeight: "360px",
-                background: step.image.includes("05-adapta")
-                  ? `#141414 url('${step.image}') center center / contain no-repeat`
-                  : `#141414 url('${step.image}') center top / cover no-repeat`,
-                border: "1px solid #1f1f1f",
-                isolation: "isolate",
-                transition: "transform 0.35s, border-color 0.3s, box-shadow 0.3s",
-              }}
+              className="flow-step flex w-[68%] shrink-0 snap-center flex-col items-center text-center sm:w-[42%] lg:w-auto"
             >
-              <div
-                className="absolute inset-0 z-10 pointer-events-none"
-                style={{
-                  background:
-                    "linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.85) 30%, rgba(0,0,0,0.55) 55%, rgba(0,0,0,0.15) 100%)",
-                }}
-              />
-
-              <span
-                className="absolute top-4 left-4 z-20 flex items-center justify-center font-round font-extrabold text-black text-base"
-                style={{
-                  width: "36px",
-                  height: "36px",
-                  borderRadius: "10px",
-                  background: "#39ff14",
-                  boxShadow: "0 6px 18px rgba(57,255,20,0.45), 0 0 0 4px rgba(0,0,0,0.4)",
-                }}
-              >
-                {step.number}
-              </span>
-
-              <div className="relative z-20">
-                <h3
-                  className="font-round font-extrabold text-white mb-2 leading-tight"
-                  style={{ fontSize: "17px", textShadow: "0 2px 12px rgba(0,0,0,0.6)" }}
+              <div className="relative w-full max-w-[250px]">
+                <span
+                  className="absolute -left-2 -top-2 z-20 flex h-9 w-9 items-center justify-center rounded-[10px] bg-bivo-green font-round text-base font-extrabold text-black shadow-[0_6px_18px_rgba(57,255,20,0.45)]"
+                  aria-hidden
                 >
-                  {step.title}
-                </h3>
-                <p
-                  className="text-white/82 leading-relaxed"
-                  style={{ fontSize: "13px", textShadow: "0 1px 8px rgba(0,0,0,0.5)" }}
-                >
-                  {step.description}
-                </p>
+                  {step.number}
+                </span>
+                <div className="relative aspect-[1179/2556] overflow-hidden rounded-[2.4rem] border-[8px] border-[#1c1c1e] bg-black shadow-[0_30px_60px_-20px_rgba(0,0,0,0.9)] ring-1 ring-white/15 transition-transform duration-300">
+                  <img
+                    src={step.image}
+                    alt={step.title}
+                    loading="lazy"
+                    className="absolute inset-0 h-full w-full object-cover"
+                  />
+                </div>
               </div>
-            </div>
+              <h3 className="mt-5 font-round text-lg font-extrabold leading-tight text-white">
+                <span className="sr-only">{step.number}. </span>
+                {step.title}
+              </h3>
+              <p className="mt-2 max-w-[250px] text-sm leading-relaxed text-white/80">
+                {step.description}
+              </p>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
 
       <style>{`
-        .flow-card:hover {
-          transform: translateY(-6px);
-          border-color: rgba(57,255,20,0.4) !important;
-          box-shadow: 0 30px 60px -15px rgba(0,0,0,0.7), 0 0 0 1px rgba(57,255,20,0.2);
-        }
+        .flow-step:hover > div > div { transform: translateY(-6px); }
+        @media (prefers-reduced-motion: reduce) { .flow-step:hover > div > div { transform: none; } }
       `}</style>
     </section>
   );
