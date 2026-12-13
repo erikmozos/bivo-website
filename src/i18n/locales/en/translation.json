@@ -1,11 +1,11 @@
 {
   "nav": {
     "items": [
-      "Pricing",
-      "How it works",
       "Alliances",
-      "Recognition",
+      "How it works",
       "Testimonials",
+      "Pricing",
+      "Recognition",
       "Team",
       "Contact"
     ],
@@ -39,11 +39,11 @@
     "quickLinks": {
       "title": "Quick Links",
       "links": [
-        "Pricing",
-        "How it works",
         "Alliances",
-        "Recognition",
+        "How it works",
         "Testimonials",
+        "Pricing",
+        "Recognition",
         "Team",
         "Contact"
       ]

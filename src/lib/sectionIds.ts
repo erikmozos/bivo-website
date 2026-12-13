@@ -1,9 +1,10 @@
+// Mismo orden que las secciones de la home
 export const HOME_NAV_SECTIONS = [
-  "pricing",
-  "howItWorks",
   "alliances",
-  "recognition",
+  "howItWorks",
   "testimonials",
+  "pricing",
+  "recognition",
   "team",
   "contact",
 ] as const;
