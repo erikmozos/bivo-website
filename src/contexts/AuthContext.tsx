@@ -23,6 +23,7 @@ import { COLLECTION_MEMBERS } from "@/lib/config";
 import { resetRevenueCatSession } from "@/lib/revenuecat";
 import { syncMemberFromSession } from "@/lib/syncMemberFromSession";
 import { notifyAppLifecycleEmail } from "@/services/sendpulseAppEmail";
+import { trackMetaEvent } from "@/lib/metaPixel";
 
 interface AuthContextValue {
   user: User | null;
@@ -69,6 +70,7 @@ async function finishNewSession(
 
   if (isNewUser) {
     notifyAppLifecycleEmail(credential.user, "welcome", lang);
+    trackMetaEvent("CompleteRegistration", { content_name: "web_signup", status: true });
   }
 
   await syncMemberFromSession(credential.user, lang);

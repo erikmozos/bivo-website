@@ -1,6 +1,7 @@
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import HeroSection from "@/components/sections/HeroSection";
+import AuthoritySection from "@/components/sections/AuthoritySection";
 import HowItWorksSection from "@/components/sections/HowItWorksSection";
 import AlliancesSection from "@/components/sections/AlliancesSection";
 import CoachSection from "@/components/sections/CoachSection";
@@ -47,11 +48,12 @@ const Index = () => {
       <main className="flex-grow">
         <HeroSection />
         <AlliancesSection />
+        <AuthoritySection />
         <HowItWorksSection />
-        <CoachSection />
-        <RecognitionsSection />
         <TestimonialsSection />
         <PricingSection />
+        <RecognitionsSection />
+        <CoachSection />
         <TeamSection />
       </main>
 

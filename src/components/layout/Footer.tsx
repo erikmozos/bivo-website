@@ -5,6 +5,7 @@ import { useLocale } from "@/hooks/useLocale";
 import { useLegalPath } from "@/hooks/useLegalPath";
 import { getHomeSectionIds, getSectionId } from "@/lib/sectionIds";
 import { whatsappUrl, WhatsAppIcon } from "@/lib/contact";
+import { trackMetaEvent } from "@/lib/metaPixel";
 import { Mail, MapPin } from "lucide-react";
 import { APP_STORE_URL, GOOGLE_PLAY_URL, APP_DOWNLOAD_QR } from "@/lib/storeLinks";
 import { coachLandingUrl } from "@/lib/coachLinks";
@@ -181,6 +182,7 @@ const Footer = () => {
               <li>
                 <a
                   href={whatsappUrl(lang)}
+                  onClick={() => trackMetaEvent("Contact", { content_name: "whatsapp_footer" })}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-start gap-3 text-gray-300 hover:text-bivo-green transition-colors"

@@ -73,15 +73,6 @@ const TestimonialsSection = () => {
       <div className="container mx-auto px-4">
 
         <div className="text-center mb-12">
-          <div
-            className="inline-block mb-4 px-4 py-1.5 rounded-full text-bivo-green text-xs font-semibold uppercase tracking-widest"
-            style={{
-              background: "rgba(57,255,20,0.1)",
-              border: "1px solid rgba(57,255,20,0.3)",
-            }}
-          >
-            {t("testimonials.badge")}
-          </div>
           <h2 className="font-round text-3xl font-bold mb-4">
             {t("testimonials.heading")}
           </h2>

@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { trackMetaEvent } from "@/lib/metaPixel";
 import { Link } from "react-router-dom";
 import { useLocale } from "@/hooks/useLocale";
 import { getSectionId } from "@/lib/sectionIds";
@@ -130,7 +131,10 @@ const PricingSection = () => {
 
               <Link
                 to={startPath(plan.key)}
-                onClick={() => handleSelectPlan(plan.key)}
+                onClick={() => {
+                  trackMetaEvent("Lead", { content_name: `home_pricing_${plan.key}` });
+                  handleSelectPlan(plan.key);
+                }}
                 className="mt-5 block w-full rounded-xl bg-bivo-green px-5 py-3.5 text-center text-base font-bold text-black transition hover:brightness-110 hover:-translate-y-0.5 hover:shadow-[0_14px_32px_rgba(57,255,20,0.35)]"
               >
                 {t("pricing.cta")}

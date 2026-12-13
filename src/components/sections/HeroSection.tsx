@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { useLocale } from "@/hooks/useLocale";
 import { whatsappUrl, WhatsAppIcon } from "@/lib/contact";
+import { trackMetaEvent } from "@/lib/metaPixel";
 
 const HERO_IMAGES = [
   "Fitness-dona.jpg",
@@ -88,6 +89,7 @@ const HeroSection = () => {
             <div className="flex flex-col items-start gap-4 max-w-xl">
               <Link
                 to={localePath("/onboarding")}
+                onClick={() => trackMetaEvent("Lead", { content_name: "home_hero_cta" })}
                 className="inline-flex items-center justify-center text-center bg-bivo-green text-black px-8 py-3 rounded-lg font-extrabold text-lg leading-snug max-w-xl hover:bg-opacity-90 transition-all transform hover:scale-105"
               >
                 {t("hero.cta")}
@@ -97,6 +99,7 @@ const HeroSection = () => {
               <a
                 ref={whatsappRef}
                 href={whatsappUrl(lang)}
+                onClick={() => trackMetaEvent("Contact", { content_name: "whatsapp_hero" })}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-3 rounded-full border border-white/15 bg-black/70 py-2 pl-2 pr-5 text-base font-semibold text-white backdrop-blur-sm transition-colors hover:border-[#25D366]"
@@ -149,6 +152,7 @@ const HeroSection = () => {
       </div>
       <a
         href={whatsappUrl(lang)}
+        onClick={() => trackMetaEvent("Contact", { content_name: "whatsapp_floating" })}
         target="_blank"
         rel="noopener noreferrer"
         aria-label={t("hero.whatsapp")}

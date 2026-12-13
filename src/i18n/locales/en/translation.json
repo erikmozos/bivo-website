@@ -282,14 +282,14 @@
         },
         {
           "name": "Vicent Martínez",
-          "sport": "Balearic Federation"
+          "sport": "Balearic Badminton Federation"
         },
         {
           "name": "Sara Chumillas",
           "sport": "Pickleball"
         },
         {
-          "name": "Coach",
+          "name": "Pep Jordi",
           "sport": "Tennis club"
         }
       ]
@@ -1188,5 +1188,11 @@
       "message": "Download the app and sign in with the same email or Google account you used on the web.",
       "signedInAs": "Signed in as {email}"
     }
+  },
+  "authority": {
+    "quote": "Bivo applies the same method I use with professional players, adapted to your sport, your level and your equipment.",
+    "name": "Toni Bota",
+    "role": "Bivo co-founder · Strength & conditioning coach for professional players for over 10 years",
+    "photoAlt": "Toni Bota, strength & conditioning coach and Bivo co-founder"
   }
 }

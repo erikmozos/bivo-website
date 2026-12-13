@@ -279,14 +279,14 @@
         },
         {
           "name": "Vicent Martínez",
-          "sport": "Federación Balear"
+          "sport": "Federación Balear de Bádminton"
         },
         {
           "name": "Sara Chumillas",
           "sport": "Pickleball"
         },
         {
-          "name": "Entrenador",
+          "name": "Pep Jordi",
           "sport": "Club de tenis"
         }
       ]
@@ -1185,5 +1185,11 @@
       "message": "Descarga la app e inicia sesión con el mismo email o cuenta de Google que usaste en la web.",
       "signedInAs": "Sesión iniciada como {email}"
     }
+  },
+  "authority": {
+    "quote": "Bivo aplica el mismo método que uso con jugadores profesionales, adaptado a tu deporte, tu nivel y tu material.",
+    "name": "Toni Bota",
+    "role": "Cofundador de Bivo · Preparador físico de jugadores profesionales desde hace más de 10 años",
+    "photoAlt": "Toni Bota, preparador físico y cofundador de Bivo"
   }
 }
