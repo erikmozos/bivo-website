@@ -19,6 +19,15 @@ import {
   birthDateFromOnboardingAnswer,
 } from "./birthDate";
 import { defaultAnthropometrics } from "./anthropometrics";
+import i18n from "@/i18n";
+
+function resolveMemberLanguage(): "es" | "en" {
+  const code = String(i18n.language || "es")
+    .trim()
+    .toLowerCase()
+    .split(/[-_]/)[0];
+  return code === "en" ? "en" : "es";
+}
 
 /** Material mínimo por defecto (peso corporal) cuando el usuario no selecciona equipamiento. */
 const DEFAULT_EQUIPMENT = ["correr_aire_libre", "esterilla"];
@@ -89,6 +98,7 @@ async function performSave(
     displayName: displayName || user.displayName || "",
     heightCm,
     weightKg,
+    language: resolveMemberLanguage(),
     unboardingInformation: { material: materials },
   };
 

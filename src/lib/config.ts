@@ -26,6 +26,8 @@ export const FN_GET_SUBSCRIPTION_STATUS = "getSubscriptionStatus";
 export const FN_REDEEM_PROMO_CODE = "redeemPromoCode";
 /** Reconcilia compra Stripe huérfana → RevenueCat (auto-heal paywall web). */
 export const FN_SYNC_MY_WEB_SUBSCRIPTION = "syncMyWebSubscription";
+/** Dispara evento SendPulse PaywallViewed + token 7 días. */
+export const FN_REPORT_PAYWALL_VIEWED = "reportPaywallViewed";
 export const FN_GENERATE_PLAN = "generatePlan";
 
 export const COLLECTION_MEMBERS = "members";

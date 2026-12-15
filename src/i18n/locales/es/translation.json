@@ -1052,8 +1052,11 @@
     "paywall": {
       "badge": "{days} días gratis",
       "preHeadline": "Sin riesgo. Sin compromiso.",
+      "preHeadlineRenew": "Elige tu plan y sigue entrenando.",
       "title": "Empieza hoy. Los primeros {days} días son completamente gratis.",
+      "titleRenew": "Tu acceso gratis ha terminado. Suscríbete para seguir con tu plan.",
       "subtitle": "Cancela cuando quieras con un clic.",
+      "subtitleRenew": "Elige el plan que mejor se adapte a ti y continúa sin interrupciones.",
       "planLocked": "Plan seleccionado: {plan}. Continúa con el pago para activarlo.",
       "anchor": {
         "oldLabel": "Preparador físico privado",
@@ -1106,6 +1109,7 @@
       "promoInvalid": "Código no válido.",
       "promoAlreadyUsed": "Ya has usado este código.",
       "cta": "Empieza {days} días gratis →",
+      "ctaRenew": "Suscribirme →",
       "processing": "Procesando pago...",
       "activating": "Activando premium...",
       "note": "El pago se procesa con Stripe vía RevenueCat. Usa el mismo email con el que te registraste para que premium funcione en la app.",

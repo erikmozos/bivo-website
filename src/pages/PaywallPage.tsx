@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import type { Package } from "@revenuecat/purchases-js";
@@ -32,6 +32,7 @@ import {
 import {
   promoCallableErrorCode,
   redeemPromoCode,
+  reportPaywallViewed,
   waitForEntitlementActive,
 } from "@/lib/subscription";
 import { notifyAppLifecycleEmail } from "@/services/sendpulseAppEmail";
@@ -140,6 +141,8 @@ const PaywallPage = () => {
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
 
   const features = t("appFlow.paywall.features", { returnObjects: true }) as string[];
+  const usedFreeAccessNoCard = Boolean(member?.freeAccessClaimedAt);
+  const paywallReportedRef = useRef(false);
 
   const rememberPromoCode = (code: string) => {
     setAppliedPromoCode(code);
@@ -196,6 +199,18 @@ const PaywallPage = () => {
       setSelectedKey(lockedPlanKey);
     }
   }, [lockedPlanKey]);
+
+  // SendPulse: impresión de paywall post-onboarding (refuerzo; también hay auto backend).
+  useEffect(() => {
+    if (!user) return;
+    if (!shouldShowPaywall(member)) return;
+    if (paywallReportedRef.current) return;
+    paywallReportedRef.current = true;
+    void reportPaywallViewed().catch((err) => {
+      console.warn("[PaywallPage] reportPaywallViewed failed", err);
+      paywallReportedRef.current = false;
+    });
+  }, [user, member]);
 
   useEffect(() => {
     if (member && !shouldShowPaywall(member)) {
@@ -449,13 +464,19 @@ const PaywallPage = () => {
       <FlowLayout>
         <header className="text-center mb-8 lg:mb-10">
           <p className="text-bivo-green text-[13px] font-semibold uppercase tracking-[0.12em] mb-3">
-            {t("appFlow.paywall.preHeadline")}
+            {usedFreeAccessNoCard
+              ? t("appFlow.paywall.preHeadlineRenew")
+              : t("appFlow.paywall.preHeadline")}
           </p>
           <h1 className="font-round text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-3">
-            {t("appFlow.paywall.title", { days: TRIAL_DAYS })}
+            {usedFreeAccessNoCard
+              ? t("appFlow.paywall.titleRenew")
+              : t("appFlow.paywall.title", { days: TRIAL_DAYS })}
           </h1>
           <p className="text-white/70 text-sm sm:text-base max-w-xl mx-auto">
-            {t("appFlow.paywall.subtitle")}
+            {usedFreeAccessNoCard
+              ? t("appFlow.paywall.subtitleRenew")
+              : t("appFlow.paywall.subtitle")}
           </p>
         </header>
 
@@ -566,9 +587,12 @@ const PaywallPage = () => {
         >
           {purchasing
             ? t("appFlow.paywall.processing")
-            : t("appFlow.paywall.cta", { days: TRIAL_DAYS })}
+            : usedFreeAccessNoCard
+              ? t("appFlow.paywall.ctaRenew")
+              : t("appFlow.paywall.cta", { days: TRIAL_DAYS })}
         </button>
 
+        {!usedFreeAccessNoCard && (
         <div className="mt-6 max-w-[600px] mx-auto rounded-2xl border border-bivo-green/25 bg-bivo-green/[0.06] px-5 py-4 flex gap-3 items-start">
           <span className="text-2xl shrink-0" aria-hidden>
             🛡️
@@ -582,6 +606,7 @@ const PaywallPage = () => {
             </p>
           </div>
         </div>
+        )}
 
         <p className="text-center text-gray-500 text-xs mt-4">{t("appFlow.paywall.note")}</p>
 

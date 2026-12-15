@@ -1055,8 +1055,11 @@
     "paywall": {
       "badge": "{days} days free",
       "preHeadline": "No risk. No commitment.",
+      "preHeadlineRenew": "Choose your plan and keep training.",
       "title": "Start today. Your first {days} days are completely free.",
+      "titleRenew": "Your free access has ended. Subscribe to continue with your plan.",
       "subtitle": "Cancel anytime with one click.",
+      "subtitleRenew": "Pick the plan that fits you best and continue without interruption.",
       "planLocked": "Selected plan: {plan}. Continue to payment to activate it.",
       "anchor": {
         "oldLabel": "Private physical trainer",
@@ -1109,6 +1112,7 @@
       "promoInvalid": "Invalid code.",
       "promoAlreadyUsed": "You have already used this code.",
       "cta": "Start {days} days free →",
+      "ctaRenew": "Subscribe →",
       "processing": "Processing payment...",
       "activating": "Activating premium...",
       "note": "Payment is processed via Stripe through RevenueCat. Use the same email you registered with so premium works in the app.",

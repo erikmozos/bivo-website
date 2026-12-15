@@ -15,6 +15,9 @@ export interface MemberDoc {
   isDev?: boolean;
   subscriptionStatus?: SubscriptionStatus;
   isTrial?: boolean;
+  /** Ya usó los 7 días gratis sin tarjeta (email SendPulse). */
+  freeAccessClaimedAt?: { seconds: number; nanoseconds: number } | Date | string | null;
+  hasStartedTrial?: boolean;
   currentPeriodEndsAt?: { seconds: number; nanoseconds: number } | Date | string;
   email?: string;
   promoDiscountCode?: string;
