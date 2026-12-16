@@ -200,10 +200,12 @@ const PaywallPage = () => {
     }
   }, [lockedPlanKey]);
 
-  // SendPulse: impresión de paywall post-onboarding (refuerzo; también hay auto backend).
+  // PaywallViewed: solo refuerzo si el auto-backend aún no lo marcó.
+  // Evita el duplicado app/web + onMemberWriteSyncSendPulseList en el mismo segundo.
   useEffect(() => {
     if (!user) return;
     if (!shouldShowPaywall(member)) return;
+    if (member?.sendpulsePaywallViewedAt) return;
     if (paywallReportedRef.current) return;
     paywallReportedRef.current = true;
     void reportPaywallViewed().catch((err) => {

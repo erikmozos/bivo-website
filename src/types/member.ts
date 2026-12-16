@@ -17,6 +17,8 @@ export interface MemberDoc {
   isTrial?: boolean;
   /** Ya usó los 7 días gratis sin tarjeta (email SendPulse). */
   freeAccessClaimedAt?: { seconds: number; nanoseconds: number } | Date | string | null;
+  /** Ya se envió PaywallViewed a SendPulse (idempotencia). */
+  sendpulsePaywallViewedAt?: { seconds: number; nanoseconds: number } | Date | string | null;
   hasStartedTrial?: boolean;
   currentPeriodEndsAt?: { seconds: number; nanoseconds: number } | Date | string;
   email?: string;
