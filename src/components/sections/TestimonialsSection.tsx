@@ -30,9 +30,9 @@ const StoreIcon = ({ store, size = 14 }: { store: Store; size?: number }) =>
 // Vídeos de testimonios reales, en el mismo orden que testimonials.videos.list
 const videoSources = [
   "/lp/padel/uploads/testimonial-nura.mp4",
-  "/lp/padel/uploads/testimonial-pedro.mp4",
+  "/video/testimonios/testimonio-pedro.mp4",
   "/video/testimonios/testimonio-vicent-federacion.mp4",
-  "/lp/padel/uploads/testimonial-sara.mp4",
+  "/video/testimonios/testimonio-sara.mp4",
   "/video/testimonios/testimonio-club-tenis.mp4",
 ];
 
