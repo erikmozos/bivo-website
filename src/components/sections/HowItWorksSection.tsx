@@ -51,19 +51,25 @@ const HowItWorksSection = () => {
           </Link>
         </div>
 
-        <ol className="mt-12 -mx-4 flex snap-x snap-mandatory gap-6 overflow-x-auto px-4 pb-6 lg:mx-0 lg:grid lg:grid-cols-5 lg:gap-6 lg:overflow-visible lg:px-0">
+        <ol className="mt-12 -mx-4 flex snap-x snap-mandatory gap-6 overflow-x-auto px-4 pb-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:mx-0 lg:grid lg:grid-cols-5 lg:gap-6 lg:overflow-visible lg:px-0">
           {steps.map((step) => (
             <li
               key={step.number}
               className="flow-step flex w-[68%] shrink-0 snap-center flex-col items-center text-center sm:w-[42%] lg:w-auto"
             >
-              <div className="relative w-full max-w-[250px]">
+              <h3 className="mb-4 flex min-h-[3rem] w-full max-w-[250px] items-center gap-3 text-left font-round text-base font-extrabold leading-tight text-white">
                 <span
-                  className="absolute -left-2 -top-2 z-20 flex h-9 w-9 items-center justify-center rounded-[10px] bg-bivo-green font-round text-base font-extrabold text-black shadow-[0_6px_18px_rgba(57,255,20,0.45)]"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-bivo-green text-base font-extrabold text-black shadow-[0_6px_18px_rgba(57,255,20,0.45)]"
                   aria-hidden
                 >
                   {step.number}
                 </span>
+                <span>
+                  <span className="sr-only">{step.number}. </span>
+                  {step.title}
+                </span>
+              </h3>
+              <div className="relative w-full max-w-[250px]">
                 <div className="relative aspect-[1179/2556] overflow-hidden rounded-[2.4rem] border-[8px] border-[#1c1c1e] bg-black shadow-[0_30px_60px_-20px_rgba(0,0,0,0.9)] ring-1 ring-white/15 transition-transform duration-300">
                   <img
                     src={step.image}
@@ -73,11 +79,7 @@ const HowItWorksSection = () => {
                   />
                 </div>
               </div>
-              <h3 className="mt-5 font-round text-lg font-extrabold leading-tight text-white">
-                <span className="sr-only">{step.number}. </span>
-                {step.title}
-              </h3>
-              <p className="mt-2 max-w-[250px] text-sm leading-relaxed text-white/80">
+              <p className="mt-4 max-w-[250px] text-sm leading-relaxed text-white/80">
                 {step.description}
               </p>
             </li>
