@@ -50,10 +50,13 @@ const OpenAppBridgePage = () => {
         <h1 className="font-round text-3xl font-bold mb-3">
           {isEn ? "Open the Bivo app" : "Abre la app Bivo"}
         </h1>
-        <p className="text-white/80 mb-8 leading-relaxed">
+        <p className="text-white/80 mb-3 leading-relaxed">
           {isEn
             ? "Sign in with the same email where you received this message to see today's training."
             : "Entra con el mismo email donde recibiste este correo para ver el entrenamiento de hoy."}
+        </p>
+        <p className="font-round text-bivo-green text-xl font-bold mb-8">
+          {isEn ? "7 days completely free" : "7 días totalmente gratis"}
         </p>
         <div className="flex flex-col sm:flex-row gap-3 justify-center mb-8">
           {platform === "android" && (
