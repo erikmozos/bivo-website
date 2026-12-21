@@ -4,6 +4,8 @@ export const RC_API_KEY = import.meta.env.VITE_REVENUECAT_API_KEY ?? "";
 export const RC_OFFERING_ID = "default";
 /** Offering Basic −25% para afiliados `affiliateOfferType === 'discount'`. */
 export const RC_OFFERING_AFFILIATE_DISCOUNT = "affiliate_discount";
+/** Offering afiliado Basic híbrido −15% (+ comisión coach). */
+export const RC_OFFERING_AFFILIATE_HYBRID = "affiliate_hybrid";
 export const RC_ENTITLEMENT_ID = "premium";
 
 export const RC_PACKAGES = {

@@ -44,15 +44,18 @@ export async function configureRevenueCat(appUserId: string): Promise<void> {
   configuredForUser = appUserId;
 }
 
-/** True si el member debe ver el offering de descuento afiliado. */
+/** True si el member debe ver un offering de descuento afiliado (−25% o Hybrid −15%). */
 export function memberGetsAffiliateDiscountOffering(member: {
   affiliateOfferType?: string | null;
   affiliateDiscountPercent?: number | null;
 } | null | undefined): boolean {
   if (!member) return false;
-  if (member.affiliateOfferType === "discount") return true;
+  const offerType = String(member.affiliateOfferType || "")
+    .trim()
+    .toLowerCase();
+  if (offerType === "discount" || offerType === "hybrid") return true;
   const percent = member.affiliateDiscountPercent;
-  return typeof percent === "number" && percent >= 25;
+  return typeof percent === "number" && percent >= 10;
 }
 
 export async function getCurrentOfferingPackages(options?: {

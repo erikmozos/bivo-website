@@ -8,14 +8,14 @@ import { useAuth } from "@/contexts/AuthContext";
 import { useAppFlow } from "@/hooks/useAppFlow";
 import { useRevenueCatUser } from "@/hooks/useRevenueCatUser";
 import { useLocale } from "@/hooks/useLocale";
-import { TRIAL_DAYS, RC_OFFERING_AFFILIATE_DISCOUNT, type PlanKey } from "@/lib/config";
+import { TRIAL_DAYS, RC_OFFERING_ID, type PlanKey } from "@/lib/config";
+import { preferredAffiliateOfferingId } from "@/lib/affiliateOfferings";
 import { isPlanKey } from "@/lib/flowSession";
 import {
   getCurrentOfferingPackages,
   isRevenueCatConfigured,
   isRevenueCatLive,
   isRevenueCatSandbox,
-  memberGetsAffiliateDiscountOffering,
   purchasePackage,
 } from "@/lib/revenuecat";
 import {
@@ -235,11 +235,9 @@ const PaywallPage = () => {
       }
 
       try {
-        const offeringId = memberGetsAffiliateDiscountOffering(member)
-          ? RC_OFFERING_AFFILIATE_DISCOUNT
-          : undefined;
+        const offeringId = preferredAffiliateOfferingId(member);
         const offering = await getCurrentOfferingPackages(
-          offeringId ? { offeringId } : undefined
+          offeringId !== RC_OFFERING_ID ? { offeringId } : undefined
         );
 
         const entries: PlanOption[] = [];
@@ -270,7 +268,14 @@ const PaywallPage = () => {
     return () => {
       cancelled = true;
     };
-  }, [user, t, lockedPlanKey, member?.affiliateOfferType, member?.affiliateDiscountPercent]);
+  }, [
+    user,
+    t,
+    lockedPlanKey,
+    member?.affiliateOfferType,
+    member?.affiliateDiscountPercent,
+    member?.promoDiscountCode,
+  ]);
 
   const selectedPlan = useMemo(
     () => plans.find((p) => p.key === selectedKey) ?? null,
