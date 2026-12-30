@@ -55,7 +55,7 @@ const HowItWorksSection = () => {
           {steps.map((step) => (
             <li
               key={step.number}
-              className="flow-step flex w-[68%] shrink-0 snap-center flex-col items-center text-center sm:w-[42%] lg:w-auto"
+              className="flow-step relative flex w-[68%] shrink-0 snap-center flex-col items-center text-center sm:w-[42%] lg:w-auto"
             >
               <h3 className="mb-4 flex min-h-[3rem] w-full max-w-[250px] items-center gap-3 text-left font-round text-base font-extrabold leading-tight text-white">
                 <span
