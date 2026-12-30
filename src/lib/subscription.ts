@@ -5,6 +5,7 @@ import {
   COLLECTION_MEMBERS,
   FN_GET_SUBSCRIPTION_STATUS,
   FN_REDEEM_PROMO_CODE,
+  FN_REPORT_PAYWALL_VIEWED,
   FN_SYNC_MY_WEB_SUBSCRIPTION,
 } from "./config";
 import type { MemberDoc, SubscriptionStatusResponse } from "@/types/member";
@@ -31,6 +32,15 @@ export function promoCallableErrorCode(err: unknown): string {
     return String((err as { code: string }).code);
   }
   return "";
+}
+
+/** SendPulse PaywallViewed + token de activación 7 días. Best-effort. */
+export async function reportPaywallViewed(): Promise<void> {
+  const callable = httpsCallable<Record<string, never>, { success?: boolean }>(
+    functions,
+    FN_REPORT_PAYWALL_VIEWED
+  );
+  await callable({});
 }
 
 /** Si Stripe cobró pero RC no activó, importa la sub en RevenueCat. */

@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { useLocale } from "@/hooks/useLocale";
 import { notifyFlowSessionChange } from "@/hooks/useAppFlow";
 import { usePadelLanding } from "@/hooks/usePadelLanding";
-import { BIVO_ATHLETES_COUNT } from "@/lib/bivoStats";
+import { formatAthletesCount } from "@/lib/bivoStats";
 import type { PlanKey } from "@/lib/config";
 import { writeFlowSession } from "@/lib/flowSession";
 import { APP_SCREEN_CAROUSEL } from "@/lib/appScreenCarousel";
@@ -157,7 +157,7 @@ const SportVslLanding = ({ config }: { config: SportVslConfig }) => {
               </span>
             </div>
             <span className="hsp-text">
-              {ui.playersBefore} <strong>{BIVO_ATHLETES_COUNT}</strong> {ui.playersAfter}
+              {ui.playersBefore} <strong>{formatAthletesCount(lang)}</strong> {ui.playersAfter}
             </span>
           </div>
 

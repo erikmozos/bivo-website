@@ -26,6 +26,9 @@ const PadelLandingPage = lazy(() => import("./pages/PadelLandingPage"));
 const BadmintonLandingPage = lazy(() => import("./pages/BadmintonLandingPage"));
 const TenisLandingPage = lazy(() => import("./pages/TenisLandingPage"));
 const PickleballLandingPage = lazy(() => import("./pages/PickleballLandingPage"));
+const ActivateFreeAccessPage = lazy(() => import("./pages/ActivateFreeAccessPage"));
+const OpenAppBridgePage = lazy(() => import("./pages/OpenAppBridgePage"));
+const SubscriptionBridgePage = lazy(() => import("./pages/SubscriptionBridgePage"));
 
 const queryClient = new QueryClient();
 
@@ -87,8 +90,14 @@ const App = () => (
             <Suspense fallback={<PageLoader />}>
               <Routes>
                 <Route path="/" element={<Navigate to="/es" replace />} />
+                <Route path="/a/activar-7-dias" element={<ActivateFreeAccessPage />} />
+                <Route path="/a/abrir" element={<OpenAppBridgePage />} />
+                <Route path="/a/suscripcion" element={<SubscriptionBridgePage />} />
                 <Route path="/:lang" element={<LocaleLayout />}>
                   <Route index element={<Index />} />
+                  <Route path="a/activar-7-dias" element={<ActivateFreeAccessPage />} />
+                  <Route path="a/abrir" element={<OpenAppBridgePage />} />
+                  <Route path="a/suscripcion" element={<SubscriptionBridgePage />} />
                   <Route path="registro" element={<AuthPage />} />
                   <Route path="onboarding" element={<OnboardingPage />} />
                   <Route path="entrenamiento" element={<TrainingPreviewPage />} />

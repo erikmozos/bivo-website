@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { useLocale } from "@/hooks/useLocale";
 import { notifyFlowSessionChange } from "@/hooks/useAppFlow";
 import { useBadmintonLanding } from "@/hooks/useBadmintonLanding";
-import { BIVO_ATHLETES_COUNT } from "@/lib/bivoStats";
+import { formatAthletesCount } from "@/lib/bivoStats";
 import type { PlanKey } from "@/lib/config";
 import { writeFlowSession } from "@/lib/flowSession";
 import { DEVELOPED_WITH_LOGOS } from "@/lib/developedWithLogos";
@@ -252,7 +252,7 @@ const BadmintonLandingPage = () => {
               </span>
             </div>
             <span className="hsp-text">
-              {ui.playersBefore} <strong>{BIVO_ATHLETES_COUNT}</strong> {ui.playersAfter}
+              {ui.playersBefore} <strong>{formatAthletesCount(lang)}</strong> {ui.playersAfter}
             </span>
           </div>
 

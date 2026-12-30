@@ -4,6 +4,8 @@ export const RC_API_KEY = import.meta.env.VITE_REVENUECAT_API_KEY ?? "";
 export const RC_OFFERING_ID = "default";
 /** Offering Basic −25% para afiliados `affiliateOfferType === 'discount'`. */
 export const RC_OFFERING_AFFILIATE_DISCOUNT = "affiliate_discount";
+/** Offering afiliado Basic híbrido −15% (+ comisión coach). */
+export const RC_OFFERING_AFFILIATE_HYBRID = "affiliate_hybrid";
 export const RC_ENTITLEMENT_ID = "premium";
 
 export const RC_PACKAGES = {
@@ -26,6 +28,8 @@ export const FN_GET_SUBSCRIPTION_STATUS = "getSubscriptionStatus";
 export const FN_REDEEM_PROMO_CODE = "redeemPromoCode";
 /** Reconcilia compra Stripe huérfana → RevenueCat (auto-heal paywall web). */
 export const FN_SYNC_MY_WEB_SUBSCRIPTION = "syncMyWebSubscription";
+/** Dispara evento SendPulse PaywallViewed + token 7 días. */
+export const FN_REPORT_PAYWALL_VIEWED = "reportPaywallViewed";
 export const FN_GENERATE_PLAN = "generatePlan";
 
 export const COLLECTION_MEMBERS = "members";
