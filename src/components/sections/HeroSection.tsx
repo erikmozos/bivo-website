@@ -150,34 +150,34 @@ const HeroSection = () => {
           <span aria-hidden className="h-px min-w-[28px] flex-1 bg-gradient-to-l from-transparent to-bivo-green/70" />
         </div>
       </div>
-      {/* Barra flotante: aparece al pasar el WhatsApp del hero (WhatsApp + prueba gratis) */}
-      <div
+      {/* Botón fijo de prueba gratis: centrado abajo y visible desde el principio */}
+      <Link
+        to={localePath("/registro")}
+        onClick={() => trackMetaEvent("Lead", { content_name: "home_floating_cta" })}
+        className="fixed bottom-5 left-1/2 z-40 flex h-16 -translate-x-1/2 items-center whitespace-nowrap rounded-full bg-bivo-green px-9 text-lg font-bold text-black shadow-[0_10px_30px_-6px_rgba(57,255,20,0.55)] transition-transform hover:scale-105 md:h-[4.25rem] md:px-11 md:text-xl"
+      >
+        {t("hero.floatingCta")}
+      </Link>
+
+      {/* WhatsApp flotante con bocadillo: aparece al pasar el WhatsApp del hero; en móvil va encima del botón de prueba */}
+      <a
+        href={whatsappUrl(lang)}
+        onClick={() => trackMetaEvent("Contact", { content_name: "whatsapp_floating" })}
+        target="_blank"
+        rel="noopener noreferrer"
+        tabIndex={showFloatingWhatsapp ? 0 : -1}
         aria-hidden={!showFloatingWhatsapp}
-        className={`fixed bottom-5 left-5 z-40 flex items-center gap-3 transition-all duration-300 ${
+        className={`group fixed bottom-[6.5rem] left-4 z-40 flex items-center gap-3 transition-all duration-300 md:bottom-5 md:left-5 ${
           showFloatingWhatsapp ? "opacity-100 translate-y-0" : "pointer-events-none opacity-0 translate-y-4"
         }`}
       >
-        <a
-          href={whatsappUrl(lang)}
-          onClick={() => trackMetaEvent("Contact", { content_name: "whatsapp_floating" })}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={t("hero.whatsapp")}
-          title={t("hero.whatsapp")}
-          tabIndex={showFloatingWhatsapp ? 0 : -1}
-          className="flex h-14 w-14 flex-none items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg shadow-black/30 transition-transform hover:scale-105"
-        >
+        <span className="flex h-14 w-14 flex-none items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg shadow-black/30 transition-transform group-hover:scale-105">
           <WhatsAppIcon size={30} />
-        </a>
-        <Link
-          to={localePath("/registro")}
-          onClick={() => trackMetaEvent("Lead", { content_name: "home_floating_cta" })}
-          tabIndex={showFloatingWhatsapp ? 0 : -1}
-          className="flex h-14 items-center rounded-full bg-bivo-green px-6 font-bold text-black shadow-lg shadow-black/30 transition-transform hover:scale-105 whitespace-nowrap"
-        >
-          {t("hero.floatingCta")}
-        </Link>
-      </div>
+        </span>
+        <span className="relative rounded-2xl bg-white px-4 py-2.5 text-sm font-semibold leading-snug text-black shadow-lg shadow-black/30 before:absolute before:left-[-6px] before:top-1/2 before:h-3 before:w-3 before:-translate-y-1/2 before:rotate-45 before:bg-white before:content-['']">
+          {t("hero.whatsappBubble")}
+        </span>
+      </a>
     </section>
   );
 };

@@ -42,7 +42,8 @@ const Index = () => {
   }, [location.state, location.hash, lang]);
 
   return (
-    <div className="min-h-screen flex flex-col">
+    // pb: espacio para que los botones fijos (prueba gratis y WhatsApp) no tapen el pie
+    <div className="min-h-screen flex flex-col bg-black pb-44 md:pb-24">
       <Navbar />
 
       <main className="flex-grow">
