@@ -82,7 +82,8 @@
       "unmute": "Unmute video"
     },
     "titleAccent": "and get injured less.",
-    "ctaNote": "Ready in 2 minutes · 7-day free trial"
+    "ctaNote": "Ready in 2 minutes · 7-day free trial",
+    "floatingCta": "Start 7 days free"
   },
   "whatIsBivo": {
     "heading": "What is Bivo?",
@@ -953,11 +954,11 @@
     "auth": {
       "badge": "Bivo account",
       "signupBadge": "Start with Bivo",
-      "signupTitle": "Create your account",
+      "signupTitle": "Create your account and see what your training plan designed for you would look like",
       "loginTitle": "Sign in",
       "subtitle": "Create your account to save your progress and generate your personalized plan.",
-      "signupSubtitle": "Your physical preparation for racket sports starts here. Create your account and generate your personalized plan.",
-      "signupSubtitleSport": "Your physical preparation for {sport} starts here. Create your account and generate your personalized plan.",
+      "signupSubtitle": "And use the app free for 7 days.",
+      "signupSubtitleSport": "And use the app free for 7 days to get your body ready for {sport}.",
       "sports": {
         "padel": "padel",
         "tenis": "tennis",

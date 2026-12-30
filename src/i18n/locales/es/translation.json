@@ -82,7 +82,8 @@
       "unmute": "Activar sonido del vídeo"
     },
     "titleAccent": "y lesionarte menos.",
-    "ctaNote": "Listo en 2 minutos · 7 días de prueba gratis"
+    "ctaNote": "Listo en 2 minutos · 7 días de prueba gratis",
+    "floatingCta": "Empieza 7 días gratis"
   },
   "whatIsBivo": {
     "heading": "¿Qué es Bivo?",
@@ -950,11 +951,11 @@
     "auth": {
       "badge": "Cuenta Bivo",
       "signupBadge": "Empieza con Bivo",
-      "signupTitle": "Crea tu cuenta",
+      "signupTitle": "Crea tu cuenta y mira cómo sería tu plan de entrenamiento diseñado para ti",
       "loginTitle": "Inicia sesión",
       "subtitle": "Crea tu cuenta para guardar tu progreso y generar tu plan personalizado.",
-      "signupSubtitle": "Tu preparación física para deportes de raqueta empieza aquí. Crea tu cuenta y genera tu plan personalizado.",
-      "signupSubtitleSport": "Tu preparación física para {sport} empieza aquí. Crea tu cuenta y genera tu plan personalizado.",
+      "signupSubtitle": "Y usa la app durante 7 días gratis.",
+      "signupSubtitleSport": "Y usa la app durante 7 días gratis para preparar tu físico para {sport}.",
       "sports": {
         "padel": "pádel",
         "tenis": "tenis",

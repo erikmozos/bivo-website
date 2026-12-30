@@ -150,21 +150,34 @@ const HeroSection = () => {
           <span aria-hidden className="h-px min-w-[28px] flex-1 bg-gradient-to-l from-transparent to-bivo-green/70" />
         </div>
       </div>
-      <a
-        href={whatsappUrl(lang)}
-        onClick={() => trackMetaEvent("Contact", { content_name: "whatsapp_floating" })}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={t("hero.whatsapp")}
-        title={t("hero.whatsapp")}
-        tabIndex={showFloatingWhatsapp ? 0 : -1}
+      {/* Barra flotante: aparece al pasar el WhatsApp del hero (WhatsApp + prueba gratis) */}
+      <div
         aria-hidden={!showFloatingWhatsapp}
-        className={`fixed bottom-5 left-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg shadow-black/30 transition-all duration-300 hover:scale-105 ${
+        className={`fixed bottom-5 left-5 z-40 flex items-center gap-3 transition-all duration-300 ${
           showFloatingWhatsapp ? "opacity-100 translate-y-0" : "pointer-events-none opacity-0 translate-y-4"
         }`}
       >
-        <WhatsAppIcon size={30} />
-      </a>
+        <a
+          href={whatsappUrl(lang)}
+          onClick={() => trackMetaEvent("Contact", { content_name: "whatsapp_floating" })}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={t("hero.whatsapp")}
+          title={t("hero.whatsapp")}
+          tabIndex={showFloatingWhatsapp ? 0 : -1}
+          className="flex h-14 w-14 flex-none items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg shadow-black/30 transition-transform hover:scale-105"
+        >
+          <WhatsAppIcon size={30} />
+        </a>
+        <Link
+          to={localePath("/registro")}
+          onClick={() => trackMetaEvent("Lead", { content_name: "home_floating_cta" })}
+          tabIndex={showFloatingWhatsapp ? 0 : -1}
+          className="flex h-14 items-center rounded-full bg-bivo-green px-6 font-bold text-black shadow-lg shadow-black/30 transition-transform hover:scale-105 whitespace-nowrap"
+        >
+          {t("hero.floatingCta")}
+        </Link>
+      </div>
     </section>
   );
 };
