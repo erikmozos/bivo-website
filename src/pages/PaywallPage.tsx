@@ -30,13 +30,19 @@ import {
   logPackageDiagnostics,
 } from "@/lib/revenuecatDiagnostics";
 import {
+  getSubscriptionStatus,
   promoCallableErrorCode,
   redeemPromoCode,
   reportPaywallViewed,
   waitForEntitlementActive,
 } from "@/lib/subscription";
+import {
+  prepareCheckoutMetaEventIds,
+  subscribePriceEur,
+  trackMetaEvent,
+} from "@/lib/metaPixel";
 import { notifyAppLifecycleEmail } from "@/services/sendpulseAppEmail";
-import { shouldShowPaywall } from "@/types/member";
+import { shouldShowPaywall, type MemberDoc } from "@/types/member";
 import {
   startStripeCheckoutWithPromo,
   stripeIdsForPackage,
@@ -62,6 +68,79 @@ function formatPrice(pkg: Package) {
   const price = getProduct(pkg)?.price;
   if (!price) return "—";
   return price.formattedPrice;
+}
+
+function packageAmountMajor(pkg: Package | null): number {
+  const price = pkg ? getProduct(pkg)?.price : null;
+  if (!price) return 0;
+  if (typeof price.amountMicros === "number") return price.amountMicros / 1_000_000;
+  if (typeof price.amount === "number") return price.amount / 100;
+  return 0;
+}
+
+const CHECKOUT_VALUE_KEY = "bivo_meta_checkout_value";
+
+function rememberCheckoutValue(value: number) {
+  try {
+    sessionStorage.setItem(CHECKOUT_VALUE_KEY, String(value));
+  } catch {
+    // ignore
+  }
+}
+
+function readCheckoutValue(fallback: number): number {
+  try {
+    const stored = Number(sessionStorage.getItem(CHECKOUT_VALUE_KEY));
+    if (Number.isFinite(stored) && stored > 0) return stored;
+  } catch {
+    // ignore
+  }
+  return fallback;
+}
+
+async function resolveIsTrial(member: MemberDoc): Promise<boolean> {
+  if (member.isTrial === true || member.subscriptionStatus === "trialing") {
+    return true;
+  }
+  if (member.isTrial === false && member.subscriptionStatus === "active") {
+    return false;
+  }
+
+  for (let i = 0; i < 5; i++) {
+    try {
+      const status = await getSubscriptionStatus();
+      if (status.isTrial === true || status.subscriptionStatus === "trialing") {
+        return true;
+      }
+      if (status.isTrial === false && status.subscriptionStatus === "active") {
+        return false;
+      }
+    } catch {
+      // Reintento corto mientras llega el webhook.
+    }
+    await new Promise((resolve) => window.setTimeout(resolve, 800));
+  }
+
+  return member.isTrial === true;
+}
+
+async function trackConfirmedWebConversion(
+  uid: string,
+  member: MemberDoc,
+  value: number
+) {
+  const isTrial = await resolveIsTrial(member);
+  if (isTrial) {
+    await trackMetaEvent({ eventName: "StartTrial", uid });
+    return;
+  }
+  if (member.entitlementActive || member.subscriptionStatus === "active") {
+    await trackMetaEvent({
+      eventName: "Subscribe",
+      uid,
+      customData: subscribePriceEur(value),
+    });
+  }
 }
 
 function formatMonthlyEquivalent(pkg: Package, key: PlanKey, locale: string) {
@@ -171,8 +250,13 @@ const PaywallPage = () => {
       setError(null);
       setStatusMessage(t("appFlow.paywall.activating"));
       try {
-        await waitForEntitlementActive(user.uid, 45000);
+        const memberAfterCheckout = await waitForEntitlementActive(user.uid, 45000);
         if (cancelled) return;
+        await trackConfirmedWebConversion(
+          user.uid,
+          memberAfterCheckout,
+          readCheckoutValue(0)
+        );
         setSearchParams({}, { replace: true });
         goToDownload();
       } catch (err) {
@@ -288,10 +372,17 @@ const PaywallPage = () => {
     return locked ? [locked] : plans;
   }, [plans, lockedPlanKey]);
 
-  const handleAfterPurchaseOrPromo = async () => {
+  const handleAfterPurchaseOrPromo = async (trackConversion: boolean) => {
     if (!user) return;
     setStatusMessage(t("appFlow.paywall.activating"));
-    await waitForEntitlementActive(user.uid);
+    const memberAfterPurchase = await waitForEntitlementActive(user.uid);
+    if (trackConversion) {
+      await trackConfirmedWebConversion(
+        user.uid,
+        memberAfterPurchase,
+        readCheckoutValue(packageAmountMajor(selectedPlan?.pkg ?? null))
+      );
+    }
     notifyAppLifecycleEmail(user, "onboarding", lang);
     goToDownload();
   };
@@ -304,6 +395,18 @@ const PaywallPage = () => {
     setStatusMessage(null);
 
     try {
+      rememberCheckoutValue(packageAmountMajor(selectedPlan.pkg));
+      try {
+        sessionStorage.setItem("bivo_meta_pending_conversion", "1");
+      } catch {
+        // ignore
+      }
+      await prepareCheckoutMetaEventIds(user.uid);
+      await trackMetaEvent({
+        eventName: "InitiateCheckout",
+        uid: user.uid,
+      });
+
       if (appliedPromoCode) {
         const stripeIds = stripeIdsForPackage(selectedPlan.pkg);
         if (!stripeIds.priceId && !stripeIds.productId) {
@@ -337,7 +440,7 @@ const PaywallPage = () => {
         // Stripe pudo haber cobrado aunque RC aún no exponga premium; el wait hace heal.
         setStatusMessage(t("appFlow.paywall.activating"));
       }
-      await handleAfterPurchaseOrPromo();
+      await handleAfterPurchaseOrPromo(true);
     } catch (err) {
       logRevenueCatError("purchase", err);
       if (!isPurchaseCancelled(err)) {
@@ -366,7 +469,7 @@ const PaywallPage = () => {
 
       if (result.type === "free_access") {
         setStatusMessage(t("appFlow.paywall.promoBivo1"));
-        await handleAfterPurchaseOrPromo();
+        await handleAfterPurchaseOrPromo(false);
         return;
       }
 
@@ -381,7 +484,7 @@ const PaywallPage = () => {
       }
 
       setStatusMessage(t("appFlow.paywall.promoApplied"));
-      await handleAfterPurchaseOrPromo();
+      await handleAfterPurchaseOrPromo(false);
     } catch (err) {
       const fnCode = promoCallableErrorCode(err);
       const message = err instanceof Error ? err.message.toLowerCase() : "";

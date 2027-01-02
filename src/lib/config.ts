@@ -31,6 +31,9 @@ export const FN_SYNC_MY_WEB_SUBSCRIPTION = "syncMyWebSubscription";
 /** Dispara evento SendPulse PaywallViewed + token 7 días. */
 export const FN_REPORT_PAYWALL_VIEWED = "reportPaywallViewed";
 export const FN_GENERATE_PLAN = "generatePlan";
+/** Vincula invites de coach pending por email (igual que la app). */
+export const FN_CLAIM_PENDING_COACH_INVITES = "claimPendingCoachInvites";
+export const FN_SEND_META_WEB_CONVERSION = "sendMetaWebConversion";
 
 export const COLLECTION_MEMBERS = "members";
 

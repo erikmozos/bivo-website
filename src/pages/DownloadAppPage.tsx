@@ -1,7 +1,10 @@
+import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import FlowGuard from "@/components/app/FlowGuard";
 import FlowLayout from "@/components/app/FlowLayout";
+import { useAuth } from "@/contexts/AuthContext";
 import { useAppFlow } from "@/hooks/useAppFlow";
+import { subscribePriceEur, trackMetaEvent } from "@/lib/metaPixel";
 import { APP_STORE_URL, GOOGLE_PLAY_URL, APP_DOWNLOAD_QR } from "@/lib/storeLinks";
 
 const storeButtonClass =
@@ -60,12 +63,46 @@ const UserIcon = () => (
 
 const DownloadAppPage = () => {
   const { t, i18n } = useTranslation();
+  const { user } = useAuth();
   const { member } = useAppFlow();
 
   const periodEnd = formatPeriodEnd(member?.currentPeriodEndsAt, i18n.language);
   const statusKey = member?.subscriptionStatus ?? "none";
   const isActiveStatus = statusKey === "active" || statusKey === "trialing";
   const showRenewal = Boolean(periodEnd) && statusKey !== "none" && statusKey !== "expired";
+
+  useEffect(() => {
+    if (!user || !member) return;
+    if (member.isDev) return;
+
+    let pending = false;
+    try {
+      pending = sessionStorage.getItem("bivo_meta_pending_conversion") === "1";
+    } catch {
+      pending = false;
+    }
+    if (!pending) return;
+
+    if (member.isTrial === true || member.subscriptionStatus === "trialing") {
+      void trackMetaEvent({ eventName: "StartTrial", uid: user.uid });
+      return;
+    }
+    if (member.entitlementActive && member.subscriptionStatus === "active") {
+      let value = 0;
+      try {
+        value = Number(sessionStorage.getItem("bivo_meta_checkout_value")) || 0;
+      } catch {
+        value = 0;
+      }
+      if (value > 0) {
+        void trackMetaEvent({
+          eventName: "Subscribe",
+          uid: user.uid,
+          customData: subscribePriceEur(value),
+        });
+      }
+    }
+  }, [user, member]);
 
   return (
     <FlowGuard require="download">

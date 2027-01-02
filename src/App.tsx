@@ -11,6 +11,8 @@ import "./i18n";
 import Index from "./pages/Index";
 import ConsentBanner from "./components/ConsentBanner";
 import { AuthProvider } from "./contexts/AuthContext";
+import { captureMetaAttribution } from "./lib/metaAttribution";
+import { initMetaPixelIfConsented } from "./lib/metaPixelBrowser";
 
 const NotFound = lazy(() => import("./pages/NotFound"));
 const AuthPage = lazy(() => import("./pages/AuthPage"));
@@ -42,10 +44,12 @@ const PageLoader = () => (
 );
 
 const ScrollToTop = () => {
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
   useEffect(() => {
     window.scrollTo(0, 0);
-  }, [pathname]);
+    captureMetaAttribution(search);
+    initMetaPixelIfConsented();
+  }, [pathname, search]);
   return null;
 };
 

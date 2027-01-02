@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { useTranslation, Trans } from "react-i18next";
 import { useLegalPath } from "@/hooks/useLegalPath";
 import { setCookiePreferences } from '@/lib/cookieUtils';
+import { notifyMetaConsentChanged } from '@/lib/metaPixelBrowser';
+import { persistMetaContextForCurrentUser } from '@/lib/metaPixel';
 
 const COOKIE_PREFERENCES_EVENT = 'bivo-open-cookie-preferences';
 
@@ -58,6 +60,8 @@ const ConsentBanner = () => {
     try {
       localStorage.setItem('bivo-cookie-consent', 'set');
       localStorage.setItem('bivo-analytics-enabled', 'true');
+      notifyMetaConsentChanged();
+      void persistMetaContextForCurrentUser();
       closeBanner();
     } catch (error) {
       console.error('Error accepting cookies:', error);
@@ -69,6 +73,8 @@ const ConsentBanner = () => {
     try {
       localStorage.setItem('bivo-cookie-consent', 'set');
       localStorage.setItem('bivo-analytics-enabled', 'false');
+      notifyMetaConsentChanged();
+      void persistMetaContextForCurrentUser();
       closeBanner();
     } catch (error) {
       console.error('Error rejecting cookies:', error);
@@ -88,6 +94,8 @@ const ConsentBanner = () => {
       localStorage.setItem('bivo-cookie-consent', 'set');
       localStorage.setItem('bivo-analytics-enabled', analyticsEnabled.toString());
       setCookiePreferences({ essential: true, analytics: analyticsEnabled });
+      notifyMetaConsentChanged();
+      void persistMetaContextForCurrentUser();
       closeBanner();
     } catch (error) {
       console.error('Error saving cookie preferences:', error);
